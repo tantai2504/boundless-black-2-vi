@@ -196,6 +196,7 @@
     $('badgeVer').textContent = 'Mới nhất ' + c.patchVersion; $('badgeSub').textContent = 'Dành cho Boundless ' + c.gameVersion + ' · bản vá không chính thức';
     if (c.contact && c.contact.url) { $('contact-btn').href = c.contact.url; $('contact-label').textContent = c.contact.label || 'Liên hệ'; }
     document.querySelectorAll('[data-cfg]').forEach(function (el) { el.textContent = c[el.dataset.cfg] || ''; });
+    var cb = $('coffee-btn'); if (cb) cb.addEventListener('click', function () { var q = $('coffee-qr'); q.hidden = !q.hidden; cb.setAttribute('aria-expanded', String(!q.hidden)); if (!q.hidden) q.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
     if (c.gallery && c.gallery.length) {
       var g = $('gallery-grid'); c.gallery.forEach(function (it) {
         var fig = document.createElement('figure'); fig.className = 'shot';

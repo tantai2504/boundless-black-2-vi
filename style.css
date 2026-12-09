@@ -60,3 +60,8 @@ details.acc .acc-body{padding:0 16px 14px;font-size:.94rem}details.acc .acc-body
 ul.notes{margin:0;padding-left:1.3em}ul.notes li{margin:6px 0}.faq summary .q{color:var(--accent);margin-right:6px}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:.84rem;color:var(--muted)}footer p{margin:0 0 6px}
 @media(max-width:520px){.hero{padding:26px 0 22px}.card{padding:16px}.stepper li{flex-direction:column;gap:4px;padding:8px 4px;font-size:.78rem;text-align:center}.stepper .label{white-space:normal}.lead-nav{gap:8px}.nav-btn{flex-direction:column;gap:4px;padding:10px 4px;font-size:.88rem}}
+.coffee{margin-top:34px;border-color:#f1d79c;background:linear-gradient(180deg,var(--surface),var(--warn-soft))}
+.coffee-head{display:flex;gap:12px;align-items:flex-start}.coffee-head>svg{width:34px;height:34px;flex:none;color:#b7791f;margin-top:2px}
+.coffee-title{margin:0;font-weight:800;font-size:1.05rem}.coffee-sub{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.coffee-btn{width:auto;margin-top:14px;background:#b7791f;color:#fff;font-size:1rem;padding:11px 20px}.coffee-btn:hover{background:#9a6417;color:#fff}
+.coffee-qr{margin-top:14px;text-align:center}.coffee-qr[hidden]{display:none}.coffee-qr img{width:min(260px,100%);height:auto;border-radius:12px;border:1px solid var(--border);background:#fff}.coffee-qr p{margin:8px 0 0;font-size:.9rem;color:var(--muted)}

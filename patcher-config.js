@@ -1,10 +1,10 @@
 /* Cấu hình trang vá. Khi có bản dịch mới chỉ cần đổi ở đây. */
 window.PATCHER_CONFIG = {
   gameVersion: 'v1.0.9',
-  patchVersion: 'v1.0.9-vi1',
+  patchVersion: 'v1.0.9-vi2',
   updated: '09/12/2026',
   outputName: 'Boundless Black 2 v1.0.9 -VH-COMPLETE.nds',
-  targetCrc: 'FA0A69E2',
+  targetCrc: '0723A6DF',
   contact: { label: 'Báo lỗi qua Telegram', url: 'https://t.me/Taanstaif25' },
   /* Ảnh minh hoạ: đặt file vào thư mục img/ rồi liệt kê ở đây. Để trống thì mục Hình ảnh tự ẩn. */
   gallery: [],
