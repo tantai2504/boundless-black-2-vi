@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Boundless Black 2 Việt hoá · Vá ROM trên trình duyệt</title>
+<meta name="description" content="Vá bản Việt hoá cho Pokémon Boundless Black 2 ngay trên trình duyệt, không tải ROM lên máy chủ. Hỗ trợ điện thoại và máy tính.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Pokémon Boundless Black 2<br>Việt hoá · Vá ROM trên trình duyệt</h1>
+  <div class="sub">Chọn ROM, bấm vá, tải về. Mọi thứ chạy trong trình duyệt của bạn, ROM không được tải lên đâu cả.</div>
+  <span class="tag" id="verTag"></span>
+</header>
+
+<section class="card">
+  <ol class="steps"><li id="st1">1. Chọn ROM</li><li id="st2">2. Vá</li><li id="st3">3. Tải về</li></ol>
+  <label class="drop" id="drop">
+    <input type="file" id="rom" accept=".nds">
+    <b>Chọn hoặc kéo file ROM .nds vào đây</b>
+    <small>Boundless Black 2 v<span data-cfg="gameVersion"></span> tiếng Anh, hoặc Pokémon Black 2 (USA/EUR) gốc · 512 MB</small>
+  </label>
+  <div class="bar"><i id="p1"></i></div>
+  <div class="msg" id="m1" style="display:none"></div>
+  <div style="height:12px"></div>
+  <button class="btn" id="btnGo" disabled>Vá sang tiếng Việt</button>
+  <div class="bar"><i id="p2"></i></div>
+  <div class="msg" id="m2" style="display:none"></div>
+  <div id="dl" style="display:none;margin-top:12px"><a class="btn ok" id="dlA" href="#">Tải ROM</a>
+    <div class="note">Nếu trình duyệt không tự tải, bấm nút xanh ở trên. Trên iPhone/iPad file nằm trong ứng dụng Tệp → Tải về.</div></div>
+</section>
+
+<section class="card">
+  <h2>Cần chuẩn bị gì</h2>
+  <ul class="tight">
+    <li><b>ROM Boundless Black 2 v<span data-cfg="gameVersion"></span> tiếng Anh</b> (file vá chỉ 3,7 MB, nhanh nhất). Tạo bằng <a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">trang vá chính thức</a> của tác giả từ ROM Pokémon Black 2 (USA/EUR).</li>
+    <li>Hoặc <b>ROM Pokémon Black 2 (USA, Europe) gốc</b> chưa cắt (file vá 80 MB, vá thẳng một bước).</li>
+    <li>Điện thoại cần còn trống khoảng 1,5 GB và nên dùng Chrome/Safari mới. Máy yếu có thể mất 1–2 phút.</li>
+  </ul>
+  <div class="note">Trang này không cung cấp ROM. Bạn cần tự có ROM từ băng game của mình.</div>
+</section>
+
+<section class="card">
+  <h2>Save và savestate</h2>
+  <ul class="tight">
+    <li>Bản Việt hoá <b>dùng chung save với bản tiếng Anh v<span data-cfg="gameVersion"></span></b>. Chỉ cần đặt tên file .sav/.dsv giống tên ROM mới (hoặc đổi tên ROM mới cho khớp save cũ).</li>
+    <li>Savestate của DraStic/melonDS cũng dùng được nếu cùng phiên bản game. Vào game và <b>lưu bằng menu Save trong game</b> trước khi đổi ROM cho chắc.</li>
+    <li>Khi tác giả ra bản Boundless mới, hãy chờ bản dịch tương ứng ở trang này rồi vá lại; save vẫn giữ nguyên.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Về bản dịch</h2>
+  <p style="margin:0 0 8px">Dịch toàn bộ hội thoại, mô tả chiêu thức, đặc tính, vật phẩm, Pokédex sang tiếng Việt. <b>Tên Pokémon, chiêu, đặc tính, vật phẩm, hệ và chỉ số giữ tiếng Anh</b> để tra cứu dễ dàng và khớp với tài liệu của hack.</p>
+  <ul class="tight">
+    <li>Font tiếng Việt và phần lớn văn bản gốc: nhóm <b>AowVN</b> (bản Việt hoá Pokémon Black 2).</li>
+    <li>Nội dung mới của Boundless (hội thoại, vật phẩm, chiêu mới…) được dịch bổ sung và soát theo từng bản cập nhật.</li>
+    <li>Hack <b>Pokémon Boundless Black 2</b> của <b>magickappy</b>: <a href="https://magickappy.github.io/boundless-black-2/" target="_blank" rel="noopener">trang chính thức</a> · <a href="https://magickappy.github.io/boundless-black-2/docs" target="_blank" rel="noopener">tài liệu</a> · <a href="https://pokemonboundlessblack2.com/changelog/" target="_blank" rel="noopener">changelog</a>.</li>
+  </ul>
+  <div class="note">Đây là bản dịch do cộng đồng thực hiện, không liên quan tới tác giả hack hay Nintendo/Game Freak. Vui lòng không bán hoặc đăng lại ROM đã vá; hãy chia sẻ link trang này.</div>
+</section>
+
+<section class="card faq">
+  <h2>Câu hỏi thường gặp</h2>
+  <details><summary>Báo "Không nhận ra ROM này"</summary><p>ROM phải đúng 512 MB, chưa nén (.zip/.7z phải giải nén trước) và là một trong hai bản được nêu ở trên. ROM đã cắt (trimmed), bản Nhật/Âu khác vùng hay Boundless phiên bản khác đều không dùng được. Hãy tạo lại ROM Boundless tiếng Anh v<span data-cfg="gameVersion"></span> bằng trang vá chính thức rồi quay lại đây.</p></details>
+  <details><summary>Màn hình trắng hoặc game không chạy</summary><p>Dùng giả lập đời mới: DraStic, melonDS, Manic EMU, hoặc TWiLight Menu++/nds-bootstrap trên 3DS/DSi. Giả lập cũ (NO$GBA, DeSmuME cũ) không chạy được hack này kể cả bản tiếng Anh.</p></details>
+  <details><summary>Điện thoại báo hết bộ nhớ hoặc tab bị tải lại</summary><p>Đóng các tab khác, giải phóng khoảng 1,5 GB trống rồi thử lại. Trên iPhone nên dùng Safari. Nếu vẫn lỗi, vá trên máy tính rồi chép ROM qua điện thoại.</p></details>
+  <details><summary>Chữ bị lỗi, thiếu dấu hoặc câu còn tiếng Anh</summary><p>Hãy chụp màn hình kèm vị trí trong game và gửi về kênh liên hệ bên dưới. Một số dòng chỉ dùng khi chơi online (Wi‑Fi Nintendo đã đóng) không được dịch.</p></details>
+  <details><summary>Chơi bản tiếng Anh dở rồi, chuyển sang Việt hoá được không?</summary><p>Được. Cùng phiên bản v<span data-cfg="gameVersion"></span> thì save tương thích hoàn toàn, chỉ cần đổi tên file save cho khớp tên ROM mới.</p></details>
+</section>
+
+<section class="card">
+  <h2>Góp ý và báo lỗi</h2>
+  <p style="margin:0">Mã nguồn trang và file vá: <a id="repoLink" href="https://github.com/tantai2504/boundless-black-2-vi" target="_blank" rel="noopener">GitHub</a>. Báo lỗi dịch hoặc lỗi trang qua mục <a href="https://github.com/tantai2504/boundless-black-2-vi/issues" target="_blank" rel="noopener">Issues</a>, kèm ảnh chụp màn hình nếu có.</p>
+</section>
+
+<footer>Bản dịch <span data-cfg="patchVersion"></span> · cập nhật <span data-cfg="updated"></span> · Pokémon © Nintendo / Creatures / GAME FREAK</footer>
+</div>
+<script src="patcher-config.js"></script>
+<script src="patcher.js"></script>
+</body>
+</html>
