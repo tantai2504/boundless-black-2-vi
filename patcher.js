@@ -144,7 +144,9 @@
     CRC = await fileCrc(f, function (p) { status('rom-status', 'loading', 'Đang kiểm tra ROM… ' + Math.round(p * 100) + '%', 'Đọc file để tính CRC32, mất vài giây.'); });
     var c = cfg(), h = hex8(CRC), hit = c.patches.filter(function (p) { return p.sourceCrc === h; })[0];
     if (!hit) {
+      var old = (c.oldVersions || []).filter(function (o) { return o.crc === h; })[0];
       if (h === c.targetCrc) status('rom-status', 'info', 'ROM này đã là bản Việt hoá ' + c.patchVersion, 'Không cần vá lại, cứ dùng file này.');
+      else if (old) status('rom-status', 'error', 'Đây là ROM Việt hoá bản cũ ' + old.version, 'Hãy chọn lại ROM Boundless ' + c.gameVersion + ' tiếng Anh (hoặc ROM Black 2 gốc) để vá lên bản mới ' + c.patchVersion + '. File save vẫn dùng tiếp được.');
       else status('rom-status', 'error', 'Không nhận ra ROM này (CRC32 ' + h + ')', 'Cần ROM Boundless Black 2 ' + c.gameVersion + ' tiếng Anh (CRC32 ' + c.patches[0].sourceCrc + ') hoặc ROM Pokémon Black 2 (USA, Europe) gốc (CRC32 ' + c.patches[1].sourceCrc + '). Xem thêm ở câu hỏi thường gặp.');
       return;
     }
@@ -197,6 +199,18 @@
     if (c.contact && c.contact.url) { $('contact-btn').href = c.contact.url; $('contact-label').textContent = c.contact.label || 'Liên hệ'; }
     document.querySelectorAll('[data-cfg]').forEach(function (el) { el.textContent = c[el.dataset.cfg] || ''; });
     var cb = $('coffee-btn'); if (cb) cb.addEventListener('click', function () { var q = $('coffee-qr'); q.hidden = !q.hidden; cb.setAttribute('aria-expanded', String(!q.hidden)); if (!q.hidden) q.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+    if (c.changelog && c.changelog.length) {
+      var box = $('changelog-list');
+      c.changelog.forEach(function (v, i) {
+        var d = document.createElement('details'); d.className = 'acc changelog'; if (i === 0) d.open = true;
+        var sm = document.createElement('summary'); sm.textContent = v.version + ' · ' + v.date + (i === 0 ? ' · mới nhất' : ''); d.appendChild(sm);
+        var body = document.createElement('div'); body.className = 'acc-body';
+        if (v.summary) { var p = document.createElement('p'); p.textContent = v.summary; body.appendChild(p); }
+        var ul = document.createElement('ul'); ul.className = 'notes';
+        (v.items || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+        body.appendChild(ul); d.appendChild(body); box.appendChild(d);
+      });
+    }
     if (c.gallery && c.gallery.length) {
       var g = $('gallery-grid'); c.gallery.forEach(function (it) {
         var fig = document.createElement('figure'); fig.className = 'shot';
