@@ -147,6 +147,18 @@
       var old = (c.oldVersions || []).filter(function (o) { return o.crc === h; })[0];
       if (h === c.targetCrc) status('rom-status', 'info', 'ROM này đã là bản Việt hoá ' + c.patchVersion, 'Không cần vá lại, cứ dùng file này.');
       else if (old) status('rom-status', 'error', 'Đây là ROM Việt hoá bản cũ ' + old.version, 'Hãy chọn lại ROM Boundless ' + c.gameVersion + ' tiếng Anh (hoặc ROM Black 2 gốc) để vá lên bản mới ' + c.patchVersion + '. File save vẫn dùng tiếp được.');
+      else if (c.generic && window.BB2VI_GENERIC) {
+        status('rom-status', 'loading', 'Đang kiểm tra phần chữ của ROM…', 'ROM này không phải bản tiếng Anh chuẩn, đang xem có phải bản mod dựa trên Boundless ' + c.gameVersion + ' không.');
+        var gc = await window.BB2VI_GENERIC.check(f, c.generic.files);
+        if (gc.ok) {
+          PICK = { generic: true, chk: gc, sizeMB: c.generic.sizeMB, file: c.generic.file, outName: f.name.replace(/\.nds$/i, '') + ' -VH-COMPLETE.nds' };
+          status('rom-status', 'ok', 'Nhận ra: bản mod dựa trên Boundless ' + c.gameVersion, 'CRC32 ' + h + '. Phần chữ và font còn nguyên bản gốc nên vá được: chỉ thay phần chữ và font, mọi phần mod khác giữ nguyên. Sẽ tải ' + c.generic.sizeMB + ' MB.');
+          $('version-note').textContent = 'Vá theo nội dung (bản mod) bằng file ' + c.generic.sizeMB + ' MB.'; $('version-note').hidden = false;
+          $('apply-btn').disabled = false; setStep(2); return;
+        }
+        if (gc.done) status('rom-status', 'info', 'ROM này đã được Việt hoá', 'Không cần vá lại, cứ dùng file này.');
+        else status('rom-status', 'error', 'Không vá được ROM này (CRC32 ' + h + ')', esc(gc.reason) + ' Cần ROM Boundless Black 2 ' + c.gameVersion + ' (bản tiếng Anh hoặc bản mod không sửa chữ), hoặc ROM Pokémon Black 2 (USA, Europe) gốc.');
+      }
       else status('rom-status', 'error', 'Không nhận ra ROM này (CRC32 ' + h + ')', 'Cần ROM Boundless Black 2 ' + c.gameVersion + ' tiếng Anh (CRC32 ' + c.patches[0].sourceCrc + ') hoặc ROM Pokémon Black 2 (USA, Europe) gốc (CRC32 ' + c.patches[1].sourceCrc + '). Xem thêm ở câu hỏi thường gặp.');
       return;
     }
@@ -160,6 +172,7 @@
     BUSY = true; $('apply-btn').disabled = true; $('drop-zone').classList.add('disabled'); status('error-box'); $('result-box').hidden = true;
     var t0 = Date.now(), tick = setInterval(function () { $('elapsed-text').textContent = 'Đã chạy ' + fmtSec(Date.now() - t0); }, 1000);
     try {
+      if (PICK.generic) { await goGeneric(t0); return; }
       progress(true, null, 'Đang tải file vá (' + PICK.sizeMB + ' MB)…', t0);
       var res = await fetch(PICK.file); if (!res.ok) throw new Error('Không tải được file vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
       var patch;
@@ -186,6 +199,34 @@
     } catch (e) {
       progress(false); status('error-box', 'error', 'Vá thất bại', esc(e && e.message || e)); $('apply-btn').disabled = false;
     } finally { clearInterval(tick); BUSY = false; $('drop-zone').classList.remove('disabled'); }
+  }
+  async function fetchBytes(url, label) {
+    var res = await fetch(url); if (!res.ok) throw new Error('Không tải được file (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
+    if (res.body && res.headers.get('content-length')) {
+      var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
+      while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, label + ' (' + fmtMB(got) + ' / ' + fmtMB(tot) + ')…'); }
+      var b = new Uint8Array(got), o = 0; chunks.forEach(function (ch) { b.set(ch, o); o += ch.length; }); return b;
+    }
+    return new Uint8Array(await res.arrayBuffer());
+  }
+  async function goGeneric(t0) {
+    var c = cfg(), G = window.BB2VI_GENERIC;
+    progress(true, null, 'Đang tải dữ liệu Việt hoá (' + PICK.sizeMB + ' MB)…', t0);
+    var gz = await fetchBytes(PICK.file, 'Đang tải dữ liệu Việt hoá');
+    progress(true, null, 'Đang giải nén…');
+    var bin = await G.gunzip(gz); gz = null;
+    progress(true, null, 'Đang ghép ROM…');
+    var parts = await G.build(FILE, c.generic.files, bin, PICK.chk); bin = null;
+    var blob = new Blob(parts, { type: 'application/octet-stream' });
+    if (blob.size !== FILE.size) throw new Error('ROM tạo ra sai kích thước (' + blob.size + ' byte).');
+    var url = URL.createObjectURL(blob), a = $('download-link'), name = PICK.outName;
+    a.href = url; a.download = name; $('download-label').textContent = 'Tải ' + name;
+    $('ex-rom').textContent = name; $('ex-sav').textContent = name.replace(/\.nds$/i, '.sav');
+    $('result-box').hidden = false; setStep(3);
+    status('verify-status', 'ok', 'Đã kiểm tra dữ liệu Việt hoá (CRC32 từng file khớp)', 'Vá xong trong ' + fmtSec(Date.now() - t0) + ' · ' + fmtMB(blob.size) + '. Chỉ phần chữ và font được thay, phần mod giữ nguyên.');
+    progress(false);
+    try { a.click(); } catch (e) {}
+    $('result-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   document.addEventListener('DOMContentLoaded', function () {
     var c = cfg(), inp = $('rom-file'), drop = $('drop-zone');
