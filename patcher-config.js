@@ -1,12 +1,12 @@
 /* Cấu hình trang vá. Khi có bản dịch mới chỉ cần đổi ở đây (và thêm một mục vào changelog). */
 window.PATCHER_CONFIG = {
   gameVersion: 'v1.0.9',
-  patchVersion: 'v1.0.9-vi5',
+  patchVersion: 'v1.0.9-vi6',
   updated: '09/12/2026',
   outputName: 'Boundless Black 2 v1.0.9 -VH-COMPLETE.nds',
-  targetCrc: '11142D8B',
+  targetCrc: 'AF481FED',
   /* ROM Việt hoá bản cũ: trang nhận ra và hướng dẫn vá lại từ ROM gốc. */
-  oldVersions: [ { version: 'v1.0.9-vi1', crc: 'FA0A69E2' } ],
+  oldVersions: [ { version: 'v1.0.9-vi5', crc: '11142D8B' }, { version: 'v1.0.9-vi1', crc: 'FA0A69E2' } ],
   contact: { label: 'Báo lỗi qua Telegram', url: 'https://t.me/Taanstaif25' },
   /* Ảnh minh hoạ: đặt file vào thư mục img/ rồi liệt kê ở đây. Để trống thì mục Hình ảnh tự ẩn. */
   gallery: [],
@@ -19,13 +19,21 @@ window.PATCHER_CONFIG = {
   generic: {
     file: 'patches/vi-files-1.0.9.bin.gz', sizeMB: '7,2',
     files: [
-      { name: 'a/0/0/2', fid: 349, srcSize: 6005676, srcCrc: '8A3F8F5B', size: 5997572, crc: '112CCDF2', off: 0 },
+      { name: 'a/0/0/2', fid: 349, srcSize: 6005676, srcCrc: '8A3F8F5B', size: 5997572, crc: '28DA2757', off: 0 },
       { name: 'a/0/0/3', fid: 350, srcSize: 3084088, srcCrc: '6C8F4CE3', size: 3133428, crc: '0A1748C5', off: 5997572 },
       { name: 'a/0/2/3', fid: 370, srcSize: 650120, srcCrc: 'C680FC91', size: 650120, crc: '2E49CFCD', off: 9131000 }
     ]
   },
   /* Nhật ký cập nhật: bản mới nhất đặt trên cùng. */
   changelog: [
+    {
+      version: 'v1.0.9-vi6', date: '09/12/2026',
+      summary: 'Sửa tên 3 Thủ lĩnh bị lỗi chữ.',
+      items: [
+        'Tên Blaine, Roark, Volkner không còn hiện ký tự rác.',
+        'Dùng tiếp được save và savestate của bản vi5.'
+      ]
+    },
     {
       version: 'v1.0.9-vi5', date: '09/12/2026',
       summary: 'Sửa khoảng 3.700 câu.',
