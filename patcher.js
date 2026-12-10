@@ -174,7 +174,7 @@
     try {
       if (PICK.generic) { await goGeneric(t0); return; }
       progress(true, null, 'Đang tải file vá (' + PICK.sizeMB + ' MB)…', t0);
-      var res = await fetch(PICK.file); if (!res.ok) throw new Error('Không tải được file vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
+      var res = await fetch(PICK.file + '?v=' + encodeURIComponent(cfg().patchVersion), { cache: 'no-cache' }); if (!res.ok) throw new Error('Không tải được file vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
       var patch;
       if (res.body && res.headers.get('content-length')) {
         var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
@@ -201,7 +201,7 @@
     } finally { clearInterval(tick); BUSY = false; $('drop-zone').classList.remove('disabled'); }
   }
   async function fetchBytes(url, label) {
-    var res = await fetch(url); if (!res.ok) throw new Error('Không tải được file (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
+    var res = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + encodeURIComponent(cfg().patchVersion), { cache: 'no-cache' }); if (!res.ok) throw new Error('Không tải được file (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
     if (res.body && res.headers.get('content-length')) {
       var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
       while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, label + ' (' + fmtMB(got) + ' / ' + fmtMB(tot) + ')…'); }
