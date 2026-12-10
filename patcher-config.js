@@ -14,14 +14,15 @@ window.PATCHER_CONFIG = {
     { sourceName: 'Boundless Black 2 v1.0.9 (tiếng Anh)', sourceCrc: '362B6CC1', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '3,7' },
     { sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', file: 'patches/vi-from-clean-1.0.9.xdelta', sizeMB: '80' }
   ],
-  /* Vá theo nội dung cho mọi bản mod dựa trên Boundless v1.0.9 (không cần đúng CRC cả ROM),
-     miễn là 3 file chữ + font còn nguyên bản gốc. Tạo bằng script, đừng sửa tay. */
+  /* Vá theo nội dung cho mọi ROM dựa trên Boundless v1.0.9 (không cần đúng CRC cả ROM): bản mod,
+     ROM Việt hoá bản cũ, ROM đã cắt. 3 file chữ + font chỉ cần cùng cấu trúc (số mục NARC = count).
+     oldCrcs: CRC của file đó trong các bản Việt hoá cũ (vi1, vi5). */
   generic: {
     file: 'patches/vi-files-1.0.9.bin.gz', sizeMB: '7,2',
     files: [
-      { name: 'a/0/0/2', fid: 349, srcSize: 6005676, srcCrc: '8A3F8F5B', size: 5997572, crc: '28DA2757', off: 0 },
-      { name: 'a/0/0/3', fid: 350, srcSize: 3084088, srcCrc: '6C8F4CE3', size: 3133428, crc: '0A1748C5', off: 5997572 },
-      { name: 'a/0/2/3', fid: 370, srcSize: 650120, srcCrc: 'C680FC91', size: 650120, crc: '2E49CFCD', off: 9131000 }
+      { name: 'a/0/0/2', fid: 349, srcSize: 6005676, srcCrc: '8A3F8F5B', count: 496, oldCrcs: ['112CCDF2', '971A8113'], size: 5997572, crc: '28DA2757', off: 0 },
+      { name: 'a/0/0/3', fid: 350, srcSize: 3084088, srcCrc: '6C8F4CE3', count: 941, oldCrcs: ['64D39ACD'], size: 3133428, crc: '0A1748C5', off: 5997572 },
+      { name: 'a/0/2/3', fid: 370, srcSize: 650120, srcCrc: 'C680FC91', count: 8, oldCrcs: [], size: 650120, crc: '2E49CFCD', off: 9131000 }
     ]
   },
   /* Nhật ký cập nhật: bản mới nhất đặt trên cùng. */

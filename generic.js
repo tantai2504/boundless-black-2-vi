@@ -13,25 +13,37 @@
   function w32(b, o, v) { b[o] = v & 255; b[o + 1] = v >>> 8 & 255; b[o + 2] = v >>> 16 & 255; b[o + 3] = v >>> 24 & 255; }
   function w16(b, o, v) { b[o] = v & 255; b[o + 1] = v >>> 8 & 255; }
   var HDR = 0x1000;
+  function isDsiRaw(h) { return (h[0x12] & 2) && u16(h, 0x92) && u32(h, 0x210) > u16(h, 0x92) * 0x80000; }
 
-  /* Kiểm tra ROM: trả về {ok, files:[{fid,s,e}], hdr, fat, fatOff} hoặc {ok:false, reason} */
+  /* Kiểm tra ROM: trả về {ok, files:[{fid,s,e,kind}], hdr, fat, fatOff, kinds} hoặc {ok:false, reason}.
+     kind: 'goc' (chữ gốc tiếng Anh), 'cu' (Việt hoá bản cũ), 'moi' (đã là bản mới), 'khac' (chữ đã bị sửa
+     nhưng cùng cấu trúc: vẫn vá được, phần chữ riêng của bản mod sẽ bị thay). */
   async function check(file, man) {
     if (file.size < 0x4000) return { ok: false, reason: 'File quá nhỏ.' };
     var hdr = await read(file, 0, HDR);
     var code = String.fromCharCode.apply(null, hdr.subarray(0, 10));
     if (code !== 'POKEMON B2') return { ok: false, reason: 'Không phải ROM Pokémon Black 2.' };
     var fatOff = u32(hdr, 0x48), fatSz = u32(hdr, 0x4C);
-    var fat = await read(file, fatOff, fatOff + fatSz), out = [];
+    if (!fatSz || fatOff + fatSz > file.size) return { ok: false, reason: 'Cấu trúc ROM không hợp lệ (ROM bị cắt hỏng?).' };
+    var fat = await read(file, fatOff, fatOff + fatSz), out = [], kinds = {};
     for (var i = 0; i < man.length; i++) {
       var m = man[i], s = u32(fat, m.fid * 8), e = u32(fat, m.fid * 8 + 4);
       if (e <= s || e > file.size) return { ok: false, reason: 'Cấu trúc ROM không hợp lệ.' };
-      if (e - s !== m.srcSize && e - s !== m.size) return { ok: false, reason: 'File ' + m.name + ' khác bản gốc (bản mod có sửa chữ hoặc font).' };
-      var c = hex8(crc32(await read(file, s, e)));
-      if (c === m.crc) return { ok: false, done: true, reason: 'ROM này đã được Việt hoá.' };
-      if (c !== m.srcCrc) return { ok: false, reason: 'File ' + m.name + ' khác bản gốc (bản mod có sửa chữ hoặc font).' };
-      out.push({ fid: m.fid, s: s, e: e });
+      var d = await read(file, s, e), c = hex8(crc32(d)), kind;
+      if (c === m.srcCrc) kind = 'goc';
+      else if (c === m.crc) kind = 'moi';
+      else if ((m.oldCrcs || []).indexOf(c) >= 0) kind = 'cu';
+      else {
+        var magic = String.fromCharCode(d[0], d[1], d[2], d[3]);
+        if (magic !== 'NARC' || (m.count && u16(d, 0x18) !== m.count))
+          return { ok: false, reason: 'File ' + m.name + ' có cấu trúc khác Boundless v1.0.9 (bản mod thêm/bớt lời thoại hoặc là game khác).' };
+        kind = 'khac';
+      }
+      kinds[kind] = (kinds[kind] || 0) + 1;
+      out.push({ fid: m.fid, s: s, e: e, kind: kind });
     }
-    return { ok: true, files: out, hdr: hdr, fat: fat, fatOff: fatOff };
+    if (kinds.moi === man.length) return { ok: false, done: true, reason: 'ROM này đã được Việt hoá bản mới nhất.' };
+    return { ok: true, files: out, hdr: hdr, fat: fat, fatOff: fatOff, kinds: kinds };
   }
 
   /* Tạo ROM mới dạng mảng các phần (Blob/Uint8Array) để ghép thành Blob, không nạp cả ROM vào bộ nhớ. */
@@ -40,9 +52,12 @@
     for (var i = 0; i < man.length; i++) if (hex8(crc32(bin.subarray(man[i].off, man[i].off + man[i].size))) !== man[i].crc) throw new Error('Dữ liệu Việt hoá tải về bị lỗi, hãy tải lại trang.');
     var used = u32(hdr, 0x80), unit = hdr[0x12], twlStart = u16(hdr, 0x92) * 0x80000, twlTotal = u32(hdr, 0x210);
     var isDsi = (unit & 2) && twlStart && twlTotal > twlStart;
+    /* Một số công cụ mod ghi sai kích thước dùng ở header: lấy thêm điểm cuối lớn nhất trong FAT cho chắc. */
+    for (var fi = 0; fi < fat.length; fi += 8) { var fe = u32(fat, fi + 4); if (fe > used && (!isDsiRaw(hdr) || fe <= u16(hdr, 0x92) * 0x80000)) used = fe; }
     var end = (used + 0x1FF) & ~0x1FF;
     for (i = 0; i < man.length; i++) {
       var m = man[i], f = chk.files[i], data = bin.subarray(m.off, m.off + m.size), sz = f.e - f.s;
+      if (f.kind === 'moi') continue;   // file này đã là bản mới, giữ nguyên
       if (data.length <= sz) {
         var buf = new Uint8Array(sz); buf.fill(0xFF); buf.set(data); edits.push([f.s, buf]);
         w32(fat, m.fid * 8, f.s); w32(fat, m.fid * 8 + 4, f.s + data.length);
@@ -53,18 +68,18 @@
         end = ne;
       }
     }
-    if (end > size) throw new Error('ROM không đủ chỗ trống để chứa bản Việt hoá.');
     w32(hdr, 0x80, end);
+    var outSize = size;
     var tail = [];   // các phần sau 'end'
     if (isDsi) {
-      var ntrEnd = (end + 0x7FFFF) & ~0x7FFFF, delta = ntrEnd - twlStart, twlLen = twlTotal - twlStart;
-      if (ntrEnd + twlLen > size) throw new Error('ROM không đủ chỗ trống để dời vùng DSi.');
+      var ntrEnd = Math.max((end + 0x7FFFF) & ~0x7FFFF, twlStart), delta = ntrEnd - twlStart, twlLen = twlTotal - twlStart;
+      if (ntrEnd + twlLen > outSize) outSize = ntrEnd + twlLen;
       w16(hdr, 0x90, ntrEnd / 0x80000); w16(hdr, 0x92, ntrEnd / 0x80000);
       [0x1C0, 0x1D0].forEach(function (o) { w32(hdr, o, u32(hdr, o) + delta); });
       [0x1E8, 0x1F0, 0x1F8].forEach(function (o) { var v = u32(hdr, o); if (v >= twlStart) w32(hdr, o, v + delta); });
       w32(hdr, 0x210, twlTotal + delta);
-      tail.push(['fill', end, ntrEnd]); tail.push(['src', twlStart, twlTotal]); tail.push(['fill', ntrEnd + twlLen, size]);
-    } else tail.push(['src', end, size]);
+      tail.push(['fill', end, ntrEnd]); tail.push(['src', twlStart, twlTotal]); tail.push(['fill', ntrEnd + twlLen, outSize]);
+    } else { if (end > outSize) outSize = end; tail.push(['src', end, Math.min(size, outSize)]); }
     w16(hdr, 0x15E, crc16(hdr.subarray(0, 0x15E)));
     edits.push([0, hdr]); edits.push([chk.fatOff, fat]);
     edits.sort(function (a, b) { return a[0] - b[0]; });
@@ -82,6 +97,7 @@
       if (t[0] === 'src') parts.push(file.slice(t[1], t[2]));
       else { var n = t[2] - t[1]; if (!FF) { FF = new Uint8Array(1 << 20); FF.fill(0xFF); } while (n > 0) { var k = Math.min(n, FF.length); parts.push(k === FF.length ? FF : FF.subarray(0, k)); n -= k; } }
     });
+    parts.outSize = outSize;
     return parts;
   }
   async function gunzip(buf) {
