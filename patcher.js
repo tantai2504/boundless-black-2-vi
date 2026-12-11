@@ -161,8 +161,9 @@
   async function onFile(f) {
     if (BUSY) return;
     FILE = f; CRC = null; PICK = null; setVersion(null); setStep(1); $('apply-btn').disabled = true; $('result-box').hidden = true; status('error-box'); status('verify-status');
-    $('dz-main').textContent = 'Đã chọn ROM'; $('dz-file').textContent = f.name + ' · ' + fmtMB(f.size); $('dz-file').hidden = false;
+    $('dz-main').textContent = 'Đã chọn file'; $('dz-sub').textContent = 'Bấm để đổi file khác'; $('dz-file').textContent = f.name + ' · ' + fmtMB(f.size); $('dz-file').hidden = false;
     if (f.size < 0x4000 || f.size > 1073741824) { status('rom-status', 'error', 'File không phải ROM .nds', 'File này ' + f.size.toLocaleString('vi-VN') + ' byte. Nếu là .zip/.7z thì giải nén trước rồi chọn file .nds bên trong.'); return; }
+    if (window.innerWidth < 900) document.querySelector('.console').scrollIntoView({ block: 'start' });
     status('rom-status', 'loading', 'Đang kiểm tra ROM…', 'Đọc file để tính CRC32, mất vài giây.');
     var t0 = Date.now();
     CRC = await fileCrc(f, function (p) { status('rom-status', 'loading', 'Đang kiểm tra ROM… ' + Math.round(p * 100) + '%', 'Đọc file để tính CRC32, mất vài giây.'); });
@@ -180,20 +181,19 @@
         return;
       }
       var k = gc.kinds, title, body, base = f.name.replace(/\.nds$/i, '').replace(/\s*-VH-COMPLETE.*$/i, '').replace(/\s*-vi\d+$/i, '');
-      if (k.cu && !k.khac) { title = 'Nhận ra: ROM Việt hoá bản cũ (bản mod dựa trên Boundless ' + g.gameVersion + ')'; body = 'Sẽ cập nhật phần chữ lên ' + g.textVersion + ', mọi phần mod khác giữ nguyên. Save cũ dùng tiếp được.'; }
-      else if (k.khac) { title = 'Nhận ra: ROM dựa trên Boundless ' + g.gameVersion + ' (phần chữ đã bị sửa)'; body = 'Vẫn vá được: phần chữ và font được thay bằng tiếng Việt ' + g.textVersion + ', mọi phần mod khác (hình, overworld, mã game…) giữ nguyên. Nếu bản mod có lời thoại riêng thì lời thoại đó sẽ thành bản tiếng Việt của Boundless.'; }
-      else if (f.size !== 536870912) { title = 'Nhận ra: Boundless ' + g.gameVersion + ' (ROM đã cắt)'; body = 'Chỉ thay phần chữ và font, mọi phần khác giữ nguyên.'; }
-      else { title = 'Nhận ra: bản mod dựa trên Boundless ' + g.gameVersion; body = 'Phần chữ và font còn nguyên bản gốc: chỉ thay phần đó, mọi phần mod khác giữ nguyên.'; }
-      if (f.size !== 536870912) body += ' ROM đã cắt (' + fmtMB(f.size) + ') vẫn vá được.';
-      if (g.gameVersion !== c.gameVersion) body += ' Bản mod này chỉ có bản ' + g.gameVersion + ', chưa lên ' + c.gameVersion + ' được: phải chờ tác giả bản mod cập nhật.';
+      var ver = g.textVersion, oldMod = g.gameVersion !== c.gameVersion, label = oldMod ? 'bản mod dựa trên Boundless ' + g.gameVersion : 'Boundless ' + g.gameVersion;
+      if (k.cu && !k.khac) { title = 'Nhận ra: ' + label + ', đã Việt hoá'; body = 'Sẽ cập nhật phần chữ lên ' + ver + ', phần khác giữ nguyên. Save cũ dùng tiếp được.'; }
+      else if (k.khac) { title = 'Nhận ra: ' + label + ', có sửa phần chữ'; body = 'Sẽ thay toàn bộ chữ và font bằng ' + ver + '. Lời thoại riêng của bản mod, nếu có, sẽ bị thay theo.'; }
+      else { title = 'Nhận ra: ' + label; body = 'Sẽ thay phần chữ và font bằng tiếng Việt ' + ver + ', phần khác giữ nguyên.'; }
+      if (oldMod) body += ' Bản mod này chưa lên ' + c.gameVersion + ' được, phải chờ tác giả bản mod cập nhật.';
       PICK = { generic: true, gen: g, chk: gc, sizeMB: g.sizeMB, file: g.file, outName: base + ' -VH-COMPLETE.nds' };
-      status('rom-status', k.khac ? 'info' : 'ok', title, 'CRC32 ' + h + '. ' + body + ' Sẽ tải ' + g.sizeMB + ' MB.');
-      $('version-note').textContent = 'Vá theo nội dung bằng file ' + g.sizeMB + ' MB.'; $('version-note').hidden = false;
+      status('rom-status', k.khac ? 'info' : 'ok', title, body);
+      $('version-note').textContent = 'Tải ' + g.sizeMB + ' MB · CRC32 ' + h; $('version-note').hidden = false;
       setVersion(g.textVersion); $('apply-btn').disabled = false; setStep(2); return;
     }
     PICK = hit; setVersion(cfg().patchVersion);
-    status('rom-status', 'ok', 'Nhận ra: ' + hit.sourceName, 'CRC32 ' + h + ' · kiểm tra trong ' + fmtSec(Date.now() - t0) + '. Sẽ dùng file vá ' + hit.sizeMB + ' MB để tạo ' + c.outputName + '.');
-    $('version-note').textContent = 'Vá từ ' + hit.sourceName + ' bằng file ' + hit.sizeMB + ' MB.'; $('version-note').hidden = false;
+    status('rom-status', 'ok', 'Nhận ra: ' + (hit.shortName || hit.sourceName), 'Sẽ tạo bản Việt hoá ' + cfg().patchVersion + '. Save trong game dùng tiếp được.');
+    $('version-note').textContent = 'Tải ' + hit.sizeMB + ' MB · CRC32 ' + h; $('version-note').hidden = false;
     $('apply-btn').disabled = false; setStep(2);
   }
   async function go() {
@@ -218,7 +218,7 @@
       var c = cfg();
       if (hex8(r.crc) !== c.targetCrc) throw new Error('ROM tạo ra có CRC32 ' + hex8(r.crc) + ', khác dự kiến ' + c.targetCrc + '. Hãy kiểm tra lại ROM nguồn hoặc tải lại trang rồi thử lại.');
       var blob = new Blob(parts, { type: 'application/octet-stream' }), url = URL.createObjectURL(blob);
-      var a = $('download-link'); a.href = url; a.download = c.outputName; $('download-label').textContent = 'Tải ' + c.outputName;
+      var a = $('download-link'); a.href = url; a.download = c.outputName; $('download-meta').textContent = c.outputName + '. Nếu trình duyệt không tự tải, hãy bấm nút ở trên.';
       $('ex-rom').textContent = c.outputName; $('ex-sav').textContent = c.outputName.replace(/\.nds$/i, '.sav');
       $('result-box').hidden = false; setStep(3);
       status('verify-status', 'ok', 'Đã kiểm tra: CRC32 ' + hex8(r.crc) + ' khớp', 'Vá xong trong ' + fmtSec(Date.now() - t0) + ' · ' + fmtMB(r.len) + '.');
@@ -249,7 +249,7 @@
     var blob = new Blob(parts, { type: 'application/octet-stream' });
     if (blob.size !== (parts.outSize || FILE.size)) throw new Error('ROM tạo ra sai kích thước (' + blob.size + ' byte).');
     var url = URL.createObjectURL(blob), a = $('download-link'), name = PICK.outName;
-    a.href = url; a.download = name; $('download-label').textContent = 'Tải ' + name;
+    a.href = url; a.download = name; $('download-meta').textContent = name + '. Nếu trình duyệt không tự tải, hãy bấm nút ở trên.';
     $('ex-rom').textContent = name; $('ex-sav').textContent = name.replace(/\.nds$/i, '.sav');
     $('result-box').hidden = false; setStep(3);
     status('verify-status', 'ok', 'Đã kiểm tra dữ liệu Việt hoá (CRC32 từng file khớp)', 'Vá xong trong ' + fmtSec(Date.now() - t0) + ' · ' + fmtMB(blob.size) + '. Chỉ phần chữ và font được thay, phần mod giữ nguyên.');
@@ -265,26 +265,31 @@
     drop.addEventListener('drop', function (e) { var f = e.dataTransfer.files[0]; if (f) onFile(f); });
     $('apply-btn').addEventListener('click', go);
     setVersion(null); checkUpstream();
-    $('badgeVer').textContent = 'Mới nhất ' + c.patchVersion; $('badgeSub').textContent = 'Dành cho Boundless ' + c.gameVersion + ' · bản vá không chính thức';
+    $('badgeVer').textContent = c.patchVersion; $('badgeSub').textContent = 'ra ngày ' + c.updated + '.';
+    if (window.matchMedia && matchMedia('(hover: none)').matches) $('dz-sub').textContent = 'Bấm vào đây để mở thư mục trên máy';
+    var tb = document.querySelector('#roms tbody'), rows = c.patches.map(function (p) { return [p.shortName || p.sourceName, c.patchVersion, p.sizeMB]; });
+    (c.generics || []).forEach(function (g) { if (g.modName) rows.push([g.modName, g.textVersion, g.sizeMB]); });
+    rows.forEach(function (r) { tb.insertAdjacentHTML('beforeend', '<tr><th scope="row">' + esc(r[0]) + '</th><td><b>' + esc(r[1]) + '</b></td><td>' + esc(r[2]) + ' MB</td></tr>'); });
     if (c.contact && c.contact.url) { $('contact-btn').href = c.contact.url; $('contact-label').textContent = c.contact.label || 'Liên hệ'; }
     document.querySelectorAll('[data-cfg]').forEach(function (el) { el.textContent = c[el.dataset.cfg] || ''; });
-    var cb = $('coffee-btn'); if (cb) cb.addEventListener('click', function () { var q = $('coffee-qr'); q.hidden = !q.hidden; cb.setAttribute('aria-expanded', String(!q.hidden)); if (!q.hidden) q.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
+    var cb = $('coffee-btn'); if (cb) cb.addEventListener('click', function () { var q = $('coffee-qr'); q.hidden = !q.hidden; cb.textContent = q.hidden ? 'Hiện mã QR' : 'Ẩn mã QR'; cb.setAttribute('aria-expanded', String(!q.hidden)); if (!q.hidden) q.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });
     if (c.changelog && c.changelog.length) {
       var box = $('changelog-list');
       c.changelog.forEach(function (v, i) {
         var d = document.createElement('details'); d.className = 'acc changelog'; if (i === 0) d.open = true;
-        var sm = document.createElement('summary'); sm.textContent = v.version + ' · ' + v.date + (i === 0 ? ' · mới nhất' : ''); d.appendChild(sm);
+        var sm = document.createElement('summary'); sm.textContent = v.version; var tm = document.createElement('time'); tm.textContent = v.date; sm.appendChild(tm); d.appendChild(sm);
         var body = document.createElement('div'); body.className = 'acc-body';
         if (v.summary) { var p = document.createElement('p'); p.textContent = v.summary; body.appendChild(p); }
         var ul = document.createElement('ul'); ul.className = 'notes';
         (v.items || []).forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
         body.appendChild(ul);
         if (v.author) {
-          var ap = document.createElement('p'), st = document.createElement('strong'); st.textContent = v.author.title; ap.appendChild(st); body.appendChild(ap);
+          var ad = document.createElement('details'), as = document.createElement('summary'); ad.className = 'author'; ad.open = !!(window.matchMedia && matchMedia('(min-width: 900px)').matches);
+          as.textContent = v.author.title; ad.appendChild(as); body.appendChild(ad);
           var au = document.createElement('ul'); au.className = 'notes';
           v.author.items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; au.appendChild(li); });
-          body.appendChild(au);
-          if (v.author.link) { var lp = document.createElement('p'), la = document.createElement('a'); la.href = v.author.link; la.target = '_blank'; la.rel = 'noopener'; la.textContent = 'Trang Boundless Black 2 của tác giả magickappy'; lp.appendChild(la); body.appendChild(lp); }
+          ad.appendChild(au);
+          if (v.author.link) { var lp = document.createElement('p'), la = document.createElement('a'); la.href = v.author.link; la.target = '_blank'; la.rel = 'noopener'; la.textContent = 'Trang Boundless Black 2 của tác giả magickappy'; lp.appendChild(la); ad.appendChild(lp); }
         }
         d.appendChild(body); box.appendChild(d);
       });

@@ -13,10 +13,10 @@ window.PATCHER_CONFIG = {
   /* Ảnh minh hoạ: đặt file vào thư mục img/ rồi liệt kê ở đây. Để trống thì mục Hình ảnh tự ẩn. */
   gallery: [],
   patches: [
-    { sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
-    { sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
-    { sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
-    { sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
+    { shortName: 'Boundless v1.0.10 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
+    { shortName: 'Boundless Việt hoá vi6', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
+    { shortName: 'Boundless v1.0.9 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
+    { shortName: 'Pokémon Black 2 gốc (USA, Europe)', sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
   ],
   /* Vá theo nội dung cho mọi ROM dựa trên Boundless (không cần đúng CRC cả ROM): bản mod, ROM Việt hoá cũ, ROM đã cắt.
      Mỗi phiên bản game một gói chữ (tạo bằng goi_chung/tao_goi.py, gồm cả dòng riêng của bản DE). Trang chọn gói theo
@@ -29,7 +29,7 @@ window.PATCHER_CONFIG = {
         { name: 'a/0/0/3', fid: 350, srcSize: 3084228, srcCrc: '71EDF606', count: 941, oldCrcs: ['1E65BFC3'], size: 3138440, crc: '7EA38D36', off: 6091644 },
         { name: 'a/0/2/3', fid: 370, srcSize: 650120, srcCrc: 'C680FC91', count: 8, oldCrcs: [], size: 650120, crc: '2E49CFCD', off: 9230084 }
       ] },
-    { gameVersion: 'v1.0.9', textVersion: 'v1.0.9-vi6', file: 'patches/vi-files-1.0.9b.bin.gz', sizeMB: '7,2',
+    { modName: 'Bản mod Overworld, DE', gameVersion: 'v1.0.9', textVersion: 'v1.0.9-vi6', file: 'patches/vi-files-1.0.9b.bin.gz', sizeMB: '7,2',
       probes: { 33: 'E56A91FA', 35: '7AC3B680', 55: '85FE387C', 86: 'D053A696', 134: 'F5F8EA56' },
       files: [
         { name: 'a/0/0/2', fid: 349, srcSize: 6005676, deCrc: '2843F45C', srcCrc: '8A3F8F5B', count: 496, oldCrcs: ['112CCDF2', '971A8113', '28DA2757', '1629B1D9'], size: 6008532, crc: 'F75F505C', off: 0 },
@@ -48,7 +48,7 @@ window.PATCHER_CONFIG = {
         'Đổi tên save theo ROM mới và vào bằng save trong game, không dùng savestate cũ.'
       ],
       author: {
-        title: 'Thay đổi của tác giả trong Boundless v1.0.10',
+        title: 'Tác giả sửa gì trong Boundless v1.0.10',
         link: 'https://magickappy.github.io/boundless-black-2/download/',
         items: [
           'Sửa lai tạo Pokémon đời mới: trứng nở ra đúng dạng đầu tiên (Kingambit → Pawniard, Sneasler → Hisuian Sneasel).',
