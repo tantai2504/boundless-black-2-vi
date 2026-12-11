@@ -145,25 +145,26 @@
     var c = cfg(), h = hex8(CRC), hit = c.patches.filter(function (p) { return p.sourceCrc === h; })[0];
     if (!hit) {
       if (h === c.targetCrc) { status('rom-status', 'info', 'ROM này đã là bản Việt hoá ' + c.patchVersion, 'Không cần vá lại, cứ dùng file này.'); return; }
-      if (!(c.generic && window.BB2VI_GENERIC)) { status('rom-status', 'error', 'Không nhận ra ROM này (CRC32 ' + h + ')', 'Cần ROM Boundless Black 2 ' + c.gameVersion + ' hoặc ROM Pokémon Black 2 (USA, Europe) gốc.'); return; }
+      if (!(c.generics && window.BB2VI_GENERIC)) { status('rom-status', 'error', 'Không nhận ra ROM này (CRC32 ' + h + ')', 'Cần ROM Boundless Black 2 ' + c.gameVersion + ' hoặc ROM Pokémon Black 2 (USA, Europe) gốc.'); return; }
       var old = (c.oldVersions || []).filter(function (o) { return o.crc === h; })[0];
-      status('rom-status', 'loading', 'Đang kiểm tra phần chữ của ROM…', 'Xem ROM có dựa trên Boundless ' + c.gameVersion + ' không.');
-      var gc = await window.BB2VI_GENERIC.check(f, c.generic.files);
+      if (old) { status('rom-status', 'info', 'Đây là bản Việt hoá cũ ' + old.version, 'Để lên ' + c.patchVersion + ' (game ' + c.gameVersion + '), hãy chọn ROM Pokémon Black 2 (USA, Europe) gốc hoặc ROM Boundless tiếng Anh v1.0.9 / ' + c.gameVersion + '. Save trong game dùng tiếp được.'); return; }
+      status('rom-status', 'loading', 'Đang kiểm tra phần chữ của ROM…', 'Xem ROM có dựa trên Boundless không.');
+      var g = await window.BB2VI_GENERIC.pick(f, c.generics), gc = await window.BB2VI_GENERIC.check(f, g.files);
       if (!gc.ok) {
-        if (gc.done) status('rom-status', 'info', 'ROM này đã là bản Việt hoá mới nhất', 'Phần chữ đã là ' + c.patchVersion + ', không cần vá lại.');
+        if (gc.done) status('rom-status', 'info', 'ROM này đã là bản Việt hoá mới nhất', 'ROM dựa trên Boundless ' + g.gameVersion + ', phần chữ đã là ' + g.textVersion + ', không cần vá lại.');
         else status('rom-status', 'error', 'Không vá được ROM này (CRC32 ' + h + ')', esc(gc.reason) + ' Cần ROM Boundless Black 2 ' + c.gameVersion + ' (bản tiếng Anh, bản mod, hoặc bản Việt hoá cũ), hoặc ROM Pokémon Black 2 (USA, Europe) gốc.');
         return;
       }
       var k = gc.kinds, title, body, base = f.name.replace(/\.nds$/i, '').replace(/\s*-VH-COMPLETE.*$/i, '').replace(/\s*-vi\d+$/i, '');
-      if (old) { title = 'Nhận ra: ROM Việt hoá bản cũ ' + old.version; body = 'Sẽ cập nhật phần chữ lên ' + c.patchVersion + '. Save cũ dùng tiếp được.'; }
-      else if (k.cu && !k.khac) { title = 'Nhận ra: ROM Việt hoá bản cũ (bản mod dựa trên Boundless ' + c.gameVersion + ')'; body = 'Sẽ cập nhật phần chữ lên ' + c.patchVersion + ', mọi phần mod khác giữ nguyên. Save cũ dùng tiếp được.'; }
-      else if (k.khac) { title = 'Nhận ra: ROM dựa trên Boundless ' + c.gameVersion + ' (phần chữ đã bị sửa)'; body = 'Vẫn vá được: phần chữ và font được thay bằng tiếng Việt ' + c.patchVersion + ', mọi phần mod khác (hình, overworld, mã game…) giữ nguyên. Nếu bản mod có lời thoại riêng thì lời thoại đó sẽ thành bản tiếng Việt của Boundless.'; }
-      else if (f.size !== 536870912) { title = 'Nhận ra: Boundless ' + c.gameVersion + ' (ROM đã cắt)'; body = 'Chỉ thay phần chữ và font, mọi phần khác giữ nguyên.'; }
-      else { title = 'Nhận ra: bản mod dựa trên Boundless ' + c.gameVersion; body = 'Phần chữ và font còn nguyên bản gốc: chỉ thay phần đó, mọi phần mod khác giữ nguyên.'; }
+      if (k.cu && !k.khac) { title = 'Nhận ra: ROM Việt hoá bản cũ (bản mod dựa trên Boundless ' + g.gameVersion + ')'; body = 'Sẽ cập nhật phần chữ lên ' + g.textVersion + ', mọi phần mod khác giữ nguyên. Save cũ dùng tiếp được.'; }
+      else if (k.khac) { title = 'Nhận ra: ROM dựa trên Boundless ' + g.gameVersion + ' (phần chữ đã bị sửa)'; body = 'Vẫn vá được: phần chữ và font được thay bằng tiếng Việt ' + g.textVersion + ', mọi phần mod khác (hình, overworld, mã game…) giữ nguyên. Nếu bản mod có lời thoại riêng thì lời thoại đó sẽ thành bản tiếng Việt của Boundless.'; }
+      else if (f.size !== 536870912) { title = 'Nhận ra: Boundless ' + g.gameVersion + ' (ROM đã cắt)'; body = 'Chỉ thay phần chữ và font, mọi phần khác giữ nguyên.'; }
+      else { title = 'Nhận ra: bản mod dựa trên Boundless ' + g.gameVersion; body = 'Phần chữ và font còn nguyên bản gốc: chỉ thay phần đó, mọi phần mod khác giữ nguyên.'; }
       if (f.size !== 536870912) body += ' ROM đã cắt (' + fmtMB(f.size) + ') vẫn vá được.';
-      PICK = { generic: true, chk: gc, sizeMB: c.generic.sizeMB, file: c.generic.file, outName: base + ' -VH-COMPLETE.nds' };
-      status('rom-status', k.khac ? 'info' : 'ok', title, 'CRC32 ' + h + '. ' + body + ' Sẽ tải ' + c.generic.sizeMB + ' MB.');
-      $('version-note').textContent = 'Vá theo nội dung bằng file ' + c.generic.sizeMB + ' MB.'; $('version-note').hidden = false;
+      if (g.gameVersion !== c.gameVersion) body += ' Phần game vẫn là ' + g.gameVersion + ' như bản mod của bạn.';
+      PICK = { generic: true, gen: g, chk: gc, sizeMB: g.sizeMB, file: g.file, outName: base + ' -VH-COMPLETE.nds' };
+      status('rom-status', k.khac ? 'info' : 'ok', title, 'CRC32 ' + h + '. ' + body + ' Sẽ tải ' + g.sizeMB + ' MB.');
+      $('version-note').textContent = 'Vá theo nội dung bằng file ' + g.sizeMB + ' MB.'; $('version-note').hidden = false;
       $('apply-btn').disabled = false; setStep(2); return;
     }
     PICK = hit;
@@ -220,7 +221,7 @@
     progress(true, null, 'Đang giải nén…');
     var bin = await G.gunzip(gz); gz = null;
     progress(true, null, 'Đang ghép ROM…');
-    var parts = await G.build(FILE, c.generic.files, bin, PICK.chk); bin = null;
+    var parts = await G.build(FILE, PICK.gen.files, bin, PICK.chk); bin = null;
     var blob = new Blob(parts, { type: 'application/octet-stream' });
     if (blob.size !== (parts.outSize || FILE.size)) throw new Error('ROM tạo ra sai kích thước (' + blob.size + ' byte).');
     var url = URL.createObjectURL(blob), a = $('download-link'), name = PICK.outName;

@@ -1,5 +1,5 @@
 'use strict';
-/* Vá theo nội dung: dùng cho mọi ROM dựa trên Boundless Black 2 v1.0.9 (bản mod overworld, sprite…),
+/* Vá theo nội dung: dùng cho mọi ROM dựa trên Boundless Black 2 (bản mod overworld, sprite…),
    miễn là 3 file chữ + font còn y nguyên bản gốc. Chỉ thay đúng 3 file đó, mọi phần khác giữ nguyên.
    Thuật toán đóng gói giống ap_dung.py: file lớn hơn đặt ở cuối vùng NTR, dời vùng DSi (TWL) ra sau. */
 (function (root) {
@@ -36,7 +36,7 @@
       else {
         var magic = String.fromCharCode(d[0], d[1], d[2], d[3]);
         if (magic !== 'NARC' || (m.count && u16(d, 0x18) !== m.count))
-          return { ok: false, reason: 'File ' + m.name + ' có cấu trúc khác Boundless v1.0.9 (bản mod thêm/bớt lời thoại hoặc là game khác).' };
+          return { ok: false, reason: 'File ' + m.name + ' có cấu trúc khác Boundless (bản mod thêm/bớt lời thoại hoặc là game khác).' };
         kind = 'khac';
       }
       kinds[kind] = (kinds[kind] || 0) + 1;
@@ -44,6 +44,21 @@
     }
     if (kinds.moi === man.length) return { ok: false, done: true, reason: 'ROM này đã được Việt hoá bản mới nhất.' };
     return { ok: true, files: out, hdr: hdr, fat: fat, fatOff: fatOff, kinds: kinds };
+  }
+
+  /* Chọn gói chữ đúng phiên bản game: đếm overlay khớp 'probes'; hoà thì lấy gói cuối (bản cũ nhất). */
+  async function pick(file, gens) {
+    var best = gens[gens.length - 1], top = 0;
+    if (file.size < 0x4000) return best;
+    var hdr = await read(file, 0, HDR), fo = u32(hdr, 0x48), fz = u32(hdr, 0x4C);
+    if (!fz || fo + fz > file.size) return best;
+    var fat = await read(file, fo, fo + fz);
+    for (var i = 0; i < gens.length; i++) {
+      var n = 0, pr = gens[i].probes;
+      for (var k in pr) { var s = u32(fat, k * 8), e = u32(fat, k * 8 + 4); if (e > s && e <= file.size && e - s < 0x100000 && hex8(crc32(await read(file, s, e))) === pr[k]) n++; }
+      if (n > top) { top = n; best = gens[i]; }
+    }
+    return best;
   }
 
   /* Tạo ROM mới dạng mảng các phần (Blob/Uint8Array) để ghép thành Blob, không nạp cả ROM vào bộ nhớ. */
@@ -104,5 +119,5 @@
     var ds = new DecompressionStream('gzip'), s = new Blob([buf]).stream().pipeThrough(ds);
     return new Uint8Array(await new Response(s).arrayBuffer());
   }
-  root.BB2VI_GENERIC = { check: check, build: build, gunzip: gunzip, crc32: crc32, hex8: hex8 };
+  root.BB2VI_GENERIC = { pick: pick, check: check, build: build, gunzip: gunzip, crc32: crc32, hex8: hex8 };
 })(typeof window !== 'undefined' ? window : globalThis);
