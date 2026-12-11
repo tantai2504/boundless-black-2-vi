@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokémon Boundless Black 2 Việt hoá · Vá ROM trên trình duyệt</title>
-<meta name="description" content="Vá bản Việt hoá cho Pokémon Boundless Black 2 ngay trên trình duyệt. ROM không được tải lên máy chủ, dùng được trên điện thoại.">
+<meta name="description" content="Vá Việt hoá Pokémon Boundless Black 2 ngay trên trình duyệt, máy tính hay điện thoại đều được.">
 <meta name="theme-color" content="#101a23">
 <meta property="og:title" content="Pokémon Boundless Black 2 Việt hoá">
-<meta property="og:description" content="Chọn ROM, bấm vá, tải về. Chạy ngay trên trình duyệt, dùng được trên điện thoại.">
+<meta property="og:description" content="Vá ngay trên trình duyệt, máy tính hay điện thoại đều được.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bvp-800-la.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=gd2">
+<link rel="stylesheet" href="style.css?v=gd3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -23,14 +23,14 @@
   <div class="wrap">
     <div class="bar-top">
       <a class="brand" href="./" aria-label="Boundless Black 2 Việt hoá"><img src="favicon.svg" alt="" width="26" height="26"><span>Boundless Việt hoá</span></a>
-      <nav aria-label="Mục trong trang"><a href="#notes">Lưu ý</a><a href="#changelog">Cập nhật</a><a href="#faq">Hỏi đáp</a><a href="#bug-report">Báo lỗi</a><a href="#gallery" id="navGallery" hidden>Hình ảnh</a></nav>
+      <nav aria-label="Mục trong trang"><a href="#changelog">Cập nhật</a><a href="#faq">Hỏi đáp</a><a href="#bug-report">Báo lỗi</a><a href="#gallery" id="navGallery" hidden>Hình ảnh</a></nav>
     </div>
     <div id="upstream" class="status" role="status" hidden></div>
     <div class="stage">
       <div class="intro">
         <h1>Pokémon Boundless Black&nbsp;2 tiếng Việt</h1>
-        <p class="lead">Chọn ROM, bấm vá, tải về. Làm được ngay trên điện thoại.</p>
-        <p class="ver">Bản mới nhất <b id="badgeVer"></b>, <span id="badgeSub"></span></p>
+        <p class="lead">Vá ngay trên trình duyệt, máy tính hay điện thoại đều được.</p>
+        <p class="ver">Bản mới nhất: <b id="badgeVer"></b> <span id="badgeSub"></span></p>
       </div>
 
       <section class="console" aria-label="Trình vá ROM">
@@ -41,14 +41,12 @@
         <label id="drop-zone" for="rom-file">
           <svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>
           <span class="dz-main" id="dz-main">Chọn file ROM (.nds)</span>
-          <span class="dz-sub" id="dz-sub">hoặc kéo thả file vào đây</span>
-          <span class="dz-file" id="dz-file" hidden></span>
+          <span class="dz-sub" id="dz-sub">Bấm hoặc kéo thả file vào đây</span>
         </label>
-        <p class="trust"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>ROM không rời khỏi máy bạn. Việc vá chạy ngay trong trình duyệt.</span></p>
+        <p class="trust"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>ROM không rời khỏi máy bạn.</span></p>
         <div id="rom-status" class="status" role="status" aria-live="polite" hidden></div>
 
         <div class="step2">
-          <div class="field"><label for="patch-version">Bản sẽ dùng:</label><select id="patch-version"></select><p class="field-note" id="version-note" hidden></p></div>
           <button type="button" class="btn big" id="apply-btn" disabled><span id="apply-label">Vá ROM</span></button>
           <div id="progress-box" hidden>
             <div class="progress-head"><p id="status-text" role="status" aria-live="polite">Đang vá…</p><span id="percent-text"></span></div>
@@ -61,21 +59,21 @@
         <div id="result-box" hidden>
           <h2 class="result-head"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vá xong</h2>
           <a id="download-link" class="btn big success" href="#" download=""><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span id="download-label">Tải ROM về</span></a>
-          <p class="dl-meta" id="download-meta">Nếu trình duyệt không tự tải, hãy bấm nút ở trên.</p>
+          <p class="dl-meta" id="download-meta">Chưa thấy file tự tải? Bấm nút trên.</p>
           <div id="verify-status" class="status" role="status" aria-live="polite" hidden></div>
           <div class="next-steps">
-            <p>Để chơi tiếp save cũ</p>
+            <p>Chơi tiếp save cũ</p>
             <ol>
-              <li>Sao lưu file save trước khi đổi ROM.</li>
-              <li>Đặt tên file save trùng tên ROM mới. ROM là <code id="ex-rom"></code> thì save là <code id="ex-sav"></code> (DraStic dùng đuôi .dsv).</li>
-              <li>Vào game bằng save trong game, không dùng savestate của ROM cũ.</li>
+              <li>Sao lưu file save.</li>
+              <li>Đổi tên save thành <code id="ex-sav"></code> (DraStic: đuôi .dsv).</li>
+              <li>Mở game bằng save đó. Đừng nạp savestate cũ.</li>
             </ol>
-            <p style="margin-top:12px;font-weight:400;font-size:.94rem">Game không chạy? Xem <a href="#faq">hỏi đáp</a>. Thấy chữ sai? <a href="#bug-report">Báo cho mình</a>.</p>
+            <p class="more">Game không chạy? Xem <a href="#faq">hỏi đáp</a>.</p>
           </div>
         </div>
       </section>
 
-      <table class="roms" id="roms"><caption>ROM của bạn sẽ lên bản nào?</caption><thead><tr><th scope="col">Bạn đang có</th><th scope="col">Nhận được</th><th scope="col">Tải</th></tr></thead><tbody></tbody></table>
+      <table class="roms" id="roms"><caption>ROM dùng được</caption><thead><tr><th scope="col">ROM bạn có</th><th scope="col">Lên bản</th><th scope="col">Tải</th></tr></thead><tbody></tbody></table>
     </div>
   </div>
 </header>
@@ -83,61 +81,49 @@
 <main class="wrap">
   <section id="gallery" hidden><h2>Hình ảnh trong game</h2><div class="gallery-grid" id="gallery-grid"></div></section>
 
-  <section>
-    <h2 id="notes">Lưu ý trước khi vá</h2>
-    <ul class="tips">
-      <li><strong>Sao lưu save</strong>Chép file save ra chỗ khác trước khi dùng ROM mới.</li>
-      <li><strong>Lưu bằng menu trong game</strong>Savestate của ROM cũ không dùng được với ROM mới.</li>
-      <li><strong>Đã có ROM Việt hoá?</strong>Chọn luôn ROM đó để lên bản mới, kể cả bản Overworld.</li>
-      <li><strong>Giữ tab mở khi đang vá</strong>Nếu máy báo thiếu bộ nhớ, đóng bớt ứng dụng hoặc vá trên máy tính.</li>
-    </ul>
-  </section>
-
   <section class="split">
-    <div class="side"><h2 id="changelog">Nhật ký cập nhật</h2><p>Bản Việt hoá thay đổi gì, và tác giả Boundless sửa gì trong từng bản.</p></div>
+    <div class="side"><h2 id="changelog">Cập nhật</h2></div>
     <div id="changelog-list"></div>
   </section>
 
   <section class="split">
-    <div class="side"><h2 id="faq">Hỏi đáp</h2><p>Không thấy câu trả lời? <a href="#bug-report">Nhắn cho mình</a>.</p></div>
+    <div class="side"><h2 id="faq">Hỏi đáp</h2></div>
     <div class="faq">
-      <details class="acc"><summary>Mở game lên chỉ thấy màn hình trắng</summary><div class="acc-body"><p>Thường do trình giả lập cũ. Hãy dùng DraStic, melonDS, Manic EMU hoặc TWiLight Menu++ trên 3DS/DSi. NO$GBA và DeSmuME bản cũ không chạy được bản hack này, kể cả bản tiếng Anh.</p></div></details>
-      <details class="acc"><summary>Tôi chỉ có ROM Black 2 gốc, có vá được không?</summary><div class="acc-body"><p>Được. Chọn ROM Pokémon Black 2 (USA, Europe) gốc, trang sẽ tự nhận ra và tạo thẳng ROM Việt hoá, không cần qua trình vá chính thức.</p><p>Riêng ROM gốc phải là bản chưa cắt, 512 MB, CRC32 D4427FD1. Bản cắt (trimmed) hay bản khác vùng của ROM gốc không dùng được.</p></div></details>
-      <details class="acc"><summary>Báo "Không nhận ra ROM này"</summary><div class="acc-body"><p>ROM phải chưa nén (.zip/.7z phải giải nén trước) và dựa trên Boundless <span data-cfg="gameVersion"></span> hoặc v1.0.9: bản tiếng Anh, bản mod, bản Việt hoá v1.0.9-vi6 hay bản đã cắt đều được. Boundless cũ hơn (ví dụ v1.0.8) không dùng được: hãy chọn ROM Pokémon Black 2 gốc, trang sẽ tạo thẳng bản <span data-cfg="gameVersion"></span>.</p></div></details>
-      <details class="acc"><summary>Đang chơi bản tiếng Anh, chuyển sang Việt hoá có mất save không?</summary><div class="acc-body"><p>Không. File save dùng chung được, kể cả từ v1.0.9 lên <span data-cfg="gameVersion"></span>. Riêng savestate thì không: hãy lưu bằng menu Save trong game trước. Chỉ cần đặt tên file save trùng tên ROM mới. Để chắc chắn, hãy vào game lưu bằng menu Save rồi mới đổi ROM.</p><p>Tên Pokémon bạn đã đặt trong bản tiếng Anh vẫn giữ nguyên.</p></div></details>
-      <details class="acc"><summary>Trên điện thoại bị dừng giữa chừng hoặc báo lỗi</summary><div class="acc-body"><p>ROM nặng 512 MB nên một số máy có thể thiếu bộ nhớ. Hãy đóng bớt tab và ứng dụng khác rồi thử lại, hoặc vá trên máy tính rồi chép ROM sang điện thoại.</p></div></details>
-      <details class="acc"><summary>Vẫn còn chỗ tiếng Anh</summary><div class="acc-body"><p>Tên Pokémon, chiêu thức, đặc tính, vật phẩm, hệ và chỉ số được giữ tiếng Anh có chủ ý, để tra cứu và khớp với tài liệu của hack. Một số dòng chỉ dùng khi chơi online (Wi‑Fi Nintendo đã đóng) cũng không dịch. Ngoài những chỗ đó, nếu thấy câu tiếng Anh, hãy báo cho mình.</p></div></details>
-      <details class="acc"><summary>Tôi dùng bản mod của Boundless (ví dụ bản Overworld), vá được không?</summary><div class="acc-body"><p>Được, nếu bản mod đó dựa trên Boundless <span data-cfg="gameVersion"></span> hoặc v1.0.9. Trang tự nhận ra phiên bản và dùng gói chữ phù hợp, phần game của bản mod giữ nguyên phiên bản cũ. Cứ chọn ROM như bình thường, không cần đổi tên file, kể cả ROM mod đã Việt hoá bản cũ. Trang chỉ thay phần chữ và font bằng tiếng Việt, mọi thứ bản mod thêm vào (hình nhân vật, overworld, mã game…) giữ nguyên.</p><p>Nếu bản mod có sửa lời thoại, trang vẫn vá được nhưng lời thoại đó sẽ thành bản tiếng Việt của Boundless. Bản mod thêm hoặc bớt hẳn đoạn hội thoại thì trang báo không vá được, hãy nhắn mình để làm riêng.</p></div></details>
-      <details class="acc"><summary>Đã vá bản Việt hoá cũ (ví dụ vi1), cập nhật thế nào?</summary><div class="acc-body"><p>Có bản v1.0.9-vi6 hoặc bản mod đã Việt hoá: chọn luôn ROM đó. Bản cũ hơn (vi1, vi5): vá lại từ ROM Boundless tiếng Anh hoặc ROM Black 2 gốc. Trang sẽ báo nếu chọn nhầm.</p><p>File save giữ nguyên, chỉ cần đặt tên trùng ROM mới. Xem những gì đã thay đổi ở mục <a href="#changelog">Nhật ký cập nhật</a>.</p></div></details>
-      <details class="acc"><summary>Khi hack ra bản mới thì sao?</summary><div class="acc-body"><p>Chờ bản vá tương ứng được cập nhật ở trang này rồi vá lại từ ROM tiếng Anh phiên bản mới. File save vẫn giữ nguyên.</p></div></details>
+      <details class="acc"><summary>Có mất save không?</summary><div class="acc-body"><p>Không. Trước khi đổi ROM, hãy lưu bằng menu Save trong game và sao lưu file save. Sau đó đổi tên save trùng tên ROM mới.</p><p>Savestate của ROM cũ không dùng được với ROM mới.</p></div></details>
+      <details class="acc"><summary>Mở game chỉ thấy màn hình trắng</summary><div class="acc-body"><p>Thường do trình giả lập cũ. Hãy dùng DraStic, melonDS, Manic EMU, hoặc TWiLight Menu++ trên 3DS/DSi.</p></div></details>
+      <details class="acc"><summary>Trang báo không vá được ROM</summary><div class="acc-body"><p>File .zip, .7z phải giải nén trước. ROM cần là một trong các loại sau:</p><ul class="notes"><li>Boundless v1.0.9 hoặc <span data-cfg="gameVersion"></span>, kể cả bản mod.</li><li>Bản Việt hoá vi6 trở lên.</li><li>Pokémon Black 2 gốc (USA, Europe), đủ 512 MB, chưa cắt.</li></ul><p>Có bản khác, như Boundless v1.0.8 hay Việt hoá vi1, vi5? Hãy vá từ ROM Black 2 gốc.</p></div></details>
+      <details class="acc"><summary>Đang vá thì dừng hoặc báo lỗi</summary><div class="acc-body"><p>Thường do máy thiếu bộ nhớ. Đóng bớt tab và ứng dụng rồi thử lại, hoặc vá trên máy tính rồi chép ROM sang điện thoại.</p></div></details>
+      <details class="acc"><summary>Bản mod Overworld, DE có vá được không?</summary><div class="acc-body"><p>Được. Trang chỉ thay chữ và font, phần còn lại của bản mod giữ nguyên. Nếu bản mod tự sửa lời thoại, phần đó sẽ thành lời thoại của Boundless.</p><p>Bản mod đang theo v1.0.9 thì vẫn ở v1.0.9, chờ tác giả bản mod cập nhật.</p></div></details>
+      <details class="acc"><summary>Sao vẫn còn chữ tiếng Anh?</summary><div class="acc-body"><p>Tên Pokémon, chiêu, đặc tính, vật phẩm và hệ được giữ tiếng Anh để dễ tra cứu. Một số lời thoại ngoài cốt truyện (Black Tower, PWT, Battle Subway, chơi online) chưa dịch.</p></div></details>
+      <details class="acc"><summary>Boundless ra bản mới thì sao?</summary><div class="acc-body"><p>Trang này sẽ báo ở đầu trang. Khi có bản Việt hoá mới, vào đây vá lại, save vẫn dùng tiếp được.</p></div></details>
     </div>
   </section>
 
   <section class="ask">
     <div>
       <h2 id="bug-report">Báo lỗi</h2>
-      <p>Thấy chữ sai, tràn khung, mất dấu hay game dừng ở chỗ lạ thì báo cho mình. Gửi kèm <strong>ảnh chụp màn hình</strong> và cho biết đang ở đâu, nói chuyện với ai.</p>
+      <p>Gửi <strong>ảnh chụp màn hình</strong>, kèm tên khu vực và bản ROM đang chơi.</p>
       <a class="btn" id="contact-btn" href="https://t.me/Taanstaif25" target="_blank" rel="noopener"><span id="contact-label">Báo lỗi qua Telegram</span></a>
     </div>
     <div id="coffee">
       <h2>Mời mình ly cà phê</h2>
-      <p>Bản vá miễn phí. Nếu bạn thích bản dịch, một ly cà phê giúp mình có động lực cập nhật theo các bản Boundless mới.</p>
+      <p>Bản vá miễn phí. Nếu thích, bạn có thể ủng hộ mình.</p>
       <button type="button" class="btn plain" id="coffee-btn" aria-expanded="false" aria-controls="coffee-qr">Hiện mã QR</button>
       <div class="coffee-qr" id="coffee-qr" hidden>
         <img src="img/momo-qr.png" alt="Mã QR chuyển khoản MoMo / VietQR của Nguyen Tan Tai" loading="lazy">
-        <p>Quét bằng MoMo hoặc app ngân hàng (VietQR). Chủ tài khoản: <strong>NGUYEN TAN TAI</strong>. Cảm ơn bạn!</p>
+        <p>Quét bằng MoMo hoặc app ngân hàng. Chủ tài khoản: <strong>NGUYEN TAN TAI</strong>.</p>
       </div>
     </div>
   </section>
 </main>
 <footer class="wrap">
-    <p>Pokémon Boundless Black 2 là bản ROM đã được chỉnh sửa do <strong>magickappy</strong> tạo ra (<a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">trang web chính thức</a> / <a href="https://magickappy.github.io/boundless-black-2/download" target="_blank" rel="noopener">trình vá chính thức</a>). Bản Việt hoá này không chính thức và do người hâm mộ tạo ra.</p>
-    <p>Xin cảm ơn bản dịch Pokémon Black 2 tiếng Việt của nhóm dịch <strong>Team PokeX thuộc AowVN - Bách Ola</strong> (<a href="https://www.aow.vn/2020/03/nds-pokemon-white-pokemon-black-2-viet.html" target="_blank" rel="noopener">bài gốc trên AowVN</a>). Font tiếng Việt và phần lớn văn bản Black 2 trong bản này được kế thừa từ bản dịch đó.</p>
-    <p>Trang này không cung cấp ROM. Vui lòng không bán hoặc đăng lại ROM đã vá, hãy chia sẻ link trang. Pokémon © Nintendo / Creatures / GAME FREAK.</p>
+    <p>Boundless Black 2 do <strong>magickappy</strong> làm (<a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">trang chính thức</a>, <a href="https://magickappy.github.io/boundless-black-2/download" target="_blank" rel="noopener">bản tiếng Anh</a>). Đây là bản Việt hoá không chính thức của người hâm mộ.</p>
+    <p>Font và phần lớn lời dịch kế thừa từ bản Black 2 tiếng Việt của <strong>Team PokeX thuộc AowVN - Bách Ola</strong> (<a href="https://www.aow.vn/2020/03/nds-pokemon-white-pokemon-black-2-viet.html" target="_blank" rel="noopener">bài gốc</a>).</p>
+    <p>Trang không cung cấp ROM. Vui lòng không bán hay đăng lại ROM đã vá. Pokémon © Nintendo / Creatures / GAME FREAK.</p>
   </footer>
 <noscript><p class="wrap">Trang này cần bật JavaScript.</p></noscript>
-<script src="patcher-config.js?v=gd2"></script>
-<script src="generic.js?v=gd2"></script>
-<script src="patcher.js?v=gd2"></script>
+<script src="patcher-config.js?v=gd3"></script>
+<script src="generic.js?v=gd3"></script>
+<script src="patcher.js?v=gd3"></script>
 </body>
 </html>

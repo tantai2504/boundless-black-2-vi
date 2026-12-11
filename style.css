@@ -31,18 +31,15 @@ h1{font-size:clamp(1.75rem,7.4vw,3.35rem);font-weight:800;line-height:1.16;lette
 #drop-zone{display:grid;justify-items:center;align-content:center;gap:4px;min-height:176px;padding:20px 16px;text-align:center;cursor:pointer;background:var(--panel);border:2px solid var(--pick);color:var(--on-ink);transition:background .15s}
 #drop-zone:hover,#drop-zone.dragover{background:#403b73}#drop-zone.disabled{cursor:not-allowed;opacity:.6}
 #drop-zone .ic{width:38px;height:38px;color:var(--pick);margin-bottom:6px;stroke-width:1.8}
-.dz-main{font-weight:800;font-size:1.15rem}.dz-sub,.dz-file{font-size:.9rem;color:#cfcbe9}.dz-file{color:var(--on-ink);overflow-wrap:anywhere}
+.dz-main{font-weight:800;font-size:1.15rem}.dz-main{min-width:0;overflow-wrap:anywhere}.dz-sub{font-size:.9rem;color:#cfcbe9}
 #rom-file:focus-visible+#drop-zone{outline:3px solid #fff;outline-offset:2px}
 .trust{display:flex;gap:8px;margin-top:12px;font-size:.88rem;line-height:1.5;color:var(--on-ink-2)}.trust .ic{margin-top:.1em;color:#6fd3a0}
 .step2{margin-top:16px}
 /* chưa chọn ROM thì chưa hiện bước 2; chọn rồi thì ô chọn file thu gọn; vá xong thì chỉ còn kết quả */
 .console:has(#rom-status[hidden]) .step2,.console:has(#apply-btn:disabled):has(#progress-box[hidden]) .step2,.console:has(#progress-box:not([hidden])) #apply-btn,.console:has(#result-box:not([hidden])) .step2,.console:has(#result-box:not([hidden])) #rom-status{display:none}
-.console:has(#rom-status:not([hidden])) #drop-zone{min-height:0;grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:14px;gap:0 14px;padding:12px 14px;border-color:#6a64a6}
-.console:has(#rom-status:not([hidden])) #drop-zone .ic{width:28px;height:28px;margin:0;grid-row:1/4;align-self:center}
+.console:has(#rom-status:not([hidden])) #drop-zone{min-height:0;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:14px;gap:0 14px;padding:12px 14px;border-color:#6a64a6}
+.console:has(#rom-status:not([hidden])) #drop-zone .ic{width:28px;height:28px;margin:0;grid-row:1/3;align-self:center}
 .console:has(#rom-status:not([hidden])) .dz-main{font-size:1rem}.console:has(#rom-status:not([hidden])) .trust{display:none}
-.field{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:12px;font-size:.94rem}.field label{color:var(--on-ink-2)}
-select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;max-width:100%;padding:0;border:0;background:none;color:var(--on-ink);opacity:1;white-space:normal}
-.field-note{width:100%;font-size:.86rem;color:var(--on-ink-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border:0;font:inherit;font-weight:800;line-height:1.3;text-decoration:none;cursor:pointer;background:var(--go);color:#fff;transition:background .15s;clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% 50%,calc(100% - var(--cut)) 100%,var(--cut) 100%,0 50%)}
 .btn:hover{background:var(--go-hi);color:#fff}.btn:active{filter:brightness(.92)}.btn:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .btn:disabled{background:#3b4c5a;color:#b4c3cd;cursor:not-allowed}
@@ -60,7 +57,7 @@ select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:600;max-
 .bar-fill.indeterminate{width:35%;transition:none;animation:slide 1.2s ease-in-out infinite alternate}@keyframes slide{to{transform:translateX(185%)}}
 #result-box{margin-top:16px;scroll-margin-top:16px}.console{scroll-margin-top:8px}.result-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:1.3rem;font-weight:800;color:#7fe0ad}
 .dl-meta{margin-top:10px;overflow-wrap:anywhere;font-size:.88rem;color:var(--on-ink-2);text-align:center}
-.next-steps{margin-top:18px}.next-steps p{font-weight:800}.next-steps ol{margin-top:6px;padding-left:1.3em;font-size:.94rem;color:var(--on-ink-2)}.next-steps li{margin:6px 0}.next-steps a{color:var(--pick)}
+.next-steps{margin-top:18px}.next-steps p{font-weight:800}.next-steps .more{margin-top:12px;font-weight:400;font-size:.94rem}.next-steps ol{margin-top:6px;padding-left:1.3em;font-size:.94rem;color:var(--on-ink-2)}.next-steps li{margin:6px 0}.next-steps a{color:var(--pick)}
 code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:var(--on-ink)}
 
 /* ---- Bảng ROM nào lên bản nào ---- */
@@ -70,8 +67,7 @@ code{font:.9em ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anyw
 /* ---- Phần nội dung ---- */
 main>section{padding-block:clamp(36px,6vw,64px)}main>section+section{border-top:1px solid var(--line)}#gallery[hidden]+section{border-top:0}
 h2{font-size:clamp(1.4rem,3.6vw,1.95rem);font-weight:800;line-height:1.25;letter-spacing:-.015em;scroll-margin-top:16px}
-.split{display:grid;gap:20px}.split>*{min-width:0}.side p{margin-top:8px;color:var(--muted);max-width:40ch}
-.tips{list-style:none;padding:0;display:grid;gap:18px 32px;margin-top:18px}.tips li{color:var(--muted)}.tips strong{display:block;color:var(--text);font-weight:800}
+.split{display:grid;gap:20px}.split>*{min-width:0}
 details.acc{border-top:1px solid var(--line)}details.acc:last-child{border-bottom:1px solid var(--line)}
 details.acc>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:12px 2px;font-weight:600;line-height:1.45;cursor:pointer}summary::-webkit-details-marker{display:none}
 details.acc>summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--mark);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}details.acc[open]>summary::after{transform:translateY(2px) rotate(-135deg)}details.acc>summary:hover{color:var(--link)}
@@ -84,7 +80,7 @@ details.acc>summary::after{content:"";flex:none;width:9px;height:9px;margin-righ
 .coffee-qr{margin-top:18px}.coffee-qr img{display:block;width:min(260px,100%);height:auto;background:#fff}
 footer.wrap{padding-block:28px 48px;font-size:.88rem;color:var(--muted)}footer p{max-width:90ch}footer p+p{margin-top:10px}
 
-@media(min-width:620px){.tips{grid-template-columns:1fr 1fr}.ask{grid-template-columns:1fr 1fr}}
+@media(min-width:620px){.ask{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){
 .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;gap:32px 56px;padding-block:36px 64px}.console{grid-column:2;grid-row:1/3}#drop-zone{min-height:232px}#upstream{margin-top:8px}
 .split{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}.side{position:sticky;top:28px;align-self:start}.author .notes{columns:2;column-gap:36px}.author .notes li{break-inside:avoid;margin:0 0 8px}}

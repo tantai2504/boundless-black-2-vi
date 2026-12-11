@@ -19,16 +19,16 @@
      kind: 'goc' (chữ gốc tiếng Anh), 'cu' (Việt hoá bản cũ), 'moi' (đã là bản mới), 'khac' (chữ đã bị sửa
      nhưng cùng cấu trúc: vẫn vá được, phần chữ riêng của bản mod sẽ bị thay). */
   async function check(file, man) {
-    if (file.size < 0x4000) return { ok: false, reason: 'File quá nhỏ.' };
+    if (file.size < 0x4000) return { ok: false, reason: 'Đây không phải file ROM.' };
     var hdr = await read(file, 0, HDR);
     var code = String.fromCharCode.apply(null, hdr.subarray(0, 10));
-    if (code !== 'POKEMON B2') return { ok: false, reason: 'Không phải ROM Pokémon Black 2.' };
+    if (code !== 'POKEMON B2') return { ok: false, reason: 'Đây không phải ROM Pokémon Black 2.' };
     var fatOff = u32(hdr, 0x48), fatSz = u32(hdr, 0x4C);
-    if (!fatSz || fatOff + fatSz > file.size) return { ok: false, reason: 'Cấu trúc ROM không hợp lệ (ROM bị cắt hỏng?).' };
+    if (!fatSz || fatOff + fatSz > file.size) return { ok: false, reason: 'ROM bị hỏng hoặc cắt sai.' };
     var fat = await read(file, fatOff, fatOff + fatSz), out = [], kinds = {};
     for (var i = 0; i < man.length; i++) {
       var m = man[i], s = u32(fat, m.fid * 8), e = u32(fat, m.fid * 8 + 4);
-      if (e <= s || e > file.size) return { ok: false, reason: 'Cấu trúc ROM không hợp lệ.' };
+      if (e <= s || e > file.size) return { ok: false, reason: 'ROM bị hỏng hoặc cắt sai.' };
       var d = await read(file, s, e), c = hex8(crc32(d)), kind;
       if (c === m.srcCrc || c === m.deCrc) kind = 'goc';   // deCrc: chữ gốc của bản DE (có thêm dòng riêng, gói chữ đã gồm đủ)
       else if (c === m.crc) kind = 'moi';
@@ -36,7 +36,7 @@
       else {
         var magic = String.fromCharCode(d[0], d[1], d[2], d[3]);
         if (magic !== 'NARC' || (m.count && u16(d, 0x18) !== m.count))
-          return { ok: false, reason: 'File ' + m.name + ' có cấu trúc khác Boundless (bản mod thêm/bớt lời thoại hoặc là game khác).' };
+          return { ok: false, reason: 'Phần chữ khác Boundless (' + m.name + ').' };
         kind = 'khac';
       }
       kinds[kind] = (kinds[kind] || 0) + 1;
@@ -64,7 +64,7 @@
   /* Tạo ROM mới dạng mảng các phần (Blob/Uint8Array) để ghép thành Blob, không nạp cả ROM vào bộ nhớ. */
   async function build(file, man, bin, chk) {
     var size = file.size, hdr = chk.hdr.slice(), fat = chk.fat.slice(), edits = [];
-    for (var i = 0; i < man.length; i++) if (hex8(crc32(bin.subarray(man[i].off, man[i].off + man[i].size))) !== man[i].crc) throw new Error('Dữ liệu Việt hoá tải về bị lỗi, hãy tải lại trang.');
+    for (var i = 0; i < man.length; i++) if (hex8(crc32(bin.subarray(man[i].off, man[i].off + man[i].size))) !== man[i].crc) throw new Error('Bản vá tải về bị lỗi. Hãy tải lại trang rồi thử lại.');
     var used = u32(hdr, 0x80), unit = hdr[0x12], twlStart = u16(hdr, 0x92) * 0x80000, twlTotal = u32(hdr, 0x210);
     var isDsi = (unit & 2) && twlStart && twlTotal > twlStart;
     /* Một số công cụ mod ghi sai kích thước dùng ở header: lấy thêm điểm cuối lớn nhất trong FAT cho chắc. */

@@ -13,10 +13,10 @@ window.PATCHER_CONFIG = {
   /* Ảnh minh hoạ: đặt file vào thư mục img/ rồi liệt kê ở đây. Để trống thì mục Hình ảnh tự ẩn. */
   gallery: [],
   patches: [
-    { shortName: 'Boundless v1.0.10 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
-    { shortName: 'Boundless Việt hoá vi6', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
-    { shortName: 'Boundless v1.0.9 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
-    { shortName: 'Pokémon Black 2 gốc (USA, Europe)', sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
+    { shortName: 'Boundless v1.0.10 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
+    { shortName: 'Boundless Việt hoá vi6', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', note: 'Save cũ dùng tiếp được.', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
+    { shortName: 'Boundless v1.0.9 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
+    { shortName: 'Pokémon Black 2 gốc (USA, Europe)', sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', note: 'Bản vá khá nặng, nên dùng Wi-Fi.', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
   ],
   /* Vá theo nội dung cho mọi ROM dựa trên Boundless (không cần đúng CRC cả ROM): bản mod, ROM Việt hoá cũ, ROM đã cắt.
      Mỗi phiên bản game một gói chữ (tạo bằng goi_chung/tao_goi.py, gồm cả dòng riêng của bản DE). Trang chọn gói theo
@@ -41,59 +41,46 @@ window.PATCHER_CONFIG = {
   changelog: [
     {
       version: 'v1.0.10-vi7', date: '11/12/2026',
-      summary: 'Việt hoá theo Boundless v1.0.10.',
       items: [
-        'ROM Boundless (tiếng Anh hoặc đã Việt hoá) lên thẳng v1.0.10. Có bản v1.0.9-vi6 rồi thì chọn luôn ROM đó, chỉ tải 1,9 MB.',
-        'Bản mod Overworld vẫn dùng v1.0.9, vì bản mod đó chưa có v1.0.10.',
-        'Đổi tên save theo ROM mới và vào bằng save trong game, không dùng savestate cũ.'
+        'Lên theo Boundless v1.0.10.',
+        'Đang chơi bản vi6: chọn luôn ROM đó, chỉ tải 1,9 MB.',
+        'Bản mod Overworld, DE vẫn ở v1.0.9.'
       ],
       author: {
-        title: 'Tác giả sửa gì trong Boundless v1.0.10',
+        title: 'Boundless v1.0.10 có gì mới',
         link: 'https://magickappy.github.io/boundless-black-2/download/',
         items: [
-          'Sửa lai tạo Pokémon đời mới: trứng nở ra đúng dạng đầu tiên (Kingambit → Pawniard, Sneasler → Hisuian Sneasel).',
-          'Sửa lỗi Pokémon đi theo đứng trên tảng đá Strength chặn đường người chơi, trước đây phải bay, dùng Escape Rope hoặc đi xe đạp mới thoát.',
+          'Trứng của Pokémon đời mới nở đúng dạng đầu tiên (Kingambit ra Pawniard, Sneasler ra Hisuian Sneasel).',
+          'Pokémon đi theo không còn kẹt trên tảng đá Strength và chặn đường.',
           'Xoá cỏ mọc trên tường ở một số bản đồ Johto.',
-          'Sửa một số Ability mới hoạt động như Ability cũ khi đi ngoài bản đồ.',
+          'Một số Ability mới không còn chạy như Ability cũ khi đi ngoài bản đồ.',
           'AI ở Challenge Mode khá hơn một chút (bỏ Baton Pass).',
-          'Sửa lời khuyên về hệ của Cheren cho Pokémon hệ Fairy.',
-          'Sửa lời thoại về Ability của Cheren.',
-          'Sửa gợi ý tiến hoá của Juniper cho Pokémon đời mới và dạng vùng miền.',
-          'Sửa hình đi theo của Deerling/Sawsbuck theo mùa, các dạng Unown, Burmy, Shellos/Gastrodon East Sea và Poltchageist.',
-          'Sửa hình Latios hiện thành Pokémon khác trong cảnh ở Dreamyard sau Team Skull.',
-          'Thêm mã 999 Shards ở máy Wii (tác giả dự định sau này làm cách kiếm Shard thú vị hơn).',
-          'Phần cập nhật bộ chiêu vẫn đang làm.'
+          'Cheren: sửa lời khuyên về hệ Fairy và lời thoại về Ability.',
+          'Juniper: sửa gợi ý tiến hoá cho Pokémon đời mới và dạng vùng miền.',
+          'Sửa hình đi theo của Deerling/Sawsbuck theo mùa, Unown, Burmy, Shellos/Gastrodon East Sea và Poltchageist.',
+          'Sửa hình Latios bị hiện thành Pokémon khác ở Dreamyard.',
+          'Thêm mã nhận 999 Shards ở máy Wii.',
+          'Bộ chiêu vẫn đang được cập nhật.'
         ]
       }
     },
     {
       version: 'v1.0.9-vi6', date: '09/12/2026',
-      summary: 'Sửa tên 3 Thủ lĩnh bị lỗi chữ.',
       items: [
-        'Tên Blaine, Roark, Volkner không còn hiện ký tự rác.',
-        'Dùng tiếp được save và savestate của bản vi5.',
-        '11/12: bản mod có chỉnh EV/IV (bản DE) không còn bị mất chữ ở menu và NPC. Ai đã vá bản mod trước đó: chọn lại chính ROM đó để vá lại, vào bằng save trong game (không dùng savestate).'
+        'Sửa tên Blaine, Roark, Volkner bị lỗi chữ.',
+        'Ngày 11/12: sửa bản mod DE bị mất chữ ở menu EV/IV và vài NPC. Ai đã vá trước đó thì chọn lại ROM đó để vá lại.'
       ]
     },
     {
       version: 'v1.0.9-vi5', date: '09/12/2026',
-      summary: 'Sửa khoảng 3.700 câu.',
       items: [
-        'Hết chữ bị lẹm, tràn khung.',
-        'Mô tả ngắt dòng gọn, đầy dòng.',
-        'Tên chiêu, vật phẩm đúng với game.',
-        'Sửa câu mất chữ, ký tự rác, tên nhân vật/địa điểm hiện sai.',
-        'Vá được bản mod của Boundless (ví dụ bản Overworld).',
-        'Dùng tiếp file save cũ.'
+        'Sửa khoảng 3.700 câu: chữ tràn khung, mất chữ, ngắt dòng, sai tên.',
+        'Vá được bản mod của Boundless.'
       ]
     },
     {
       version: 'v1.0.9-vi1', date: '09/12/2026',
-      summary: 'Bản đầu tiên.',
-      items: [
-        'Việt hoá khoảng 28.000 câu dựa trên bản dịch của AowVN.',
-        'Vá trực tiếp trên trình duyệt.'
-      ]
+      items: ['Bản đầu tiên, khoảng 28.000 câu dựa trên bản dịch của AowVN.']
     }
   ]
 };
