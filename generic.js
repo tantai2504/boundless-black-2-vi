@@ -30,7 +30,7 @@
       var m = man[i], s = u32(fat, m.fid * 8), e = u32(fat, m.fid * 8 + 4);
       if (e <= s || e > file.size) return { ok: false, reason: 'Cấu trúc ROM không hợp lệ.' };
       var d = await read(file, s, e), c = hex8(crc32(d)), kind;
-      if (c === m.srcCrc) kind = 'goc';
+      if (c === m.srcCrc || c === m.deCrc) kind = 'goc';   // deCrc: chữ gốc của bản DE (có thêm dòng riêng, gói chữ đã gồm đủ)
       else if (c === m.crc) kind = 'moi';
       else if ((m.oldCrcs || []).indexOf(c) >= 0) kind = 'cu';
       else {
