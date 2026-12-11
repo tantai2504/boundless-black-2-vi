@@ -7,6 +7,8 @@ window.PATCHER_CONFIG = {
   targetCrc: '7E39A489',
   /* ROM Việt hoá bản cũ: trang nhận ra và hướng dẫn vá lại từ ROM gốc. */
   oldVersions: [ { version: 'v1.0.9-vi5', crc: '11142D8B' }, { version: 'v1.0.9-vi1', crc: 'FA0A69E2' } ],
+  /* Trang tải của tác giả: trang này tự đọc để báo khi Boundless có bản mới hơn gameVersion. */
+  upstream: { page: 'https://magickappy.github.io/boundless-black-2/download/', pattern: 'boundless-black-2-v(\\d+\\.\\d+\\.\\d+)\\.xdelta' },
   contact: { label: 'Báo lỗi qua Telegram', url: 'https://t.me/Taanstaif25' },
   /* Ảnh minh hoạ: đặt file vào thư mục img/ rồi liệt kê ở đây. Để trống thì mục Hình ảnh tự ẩn. */
   gallery: [],
@@ -39,14 +41,30 @@ window.PATCHER_CONFIG = {
   changelog: [
     {
       version: 'v1.0.10-vi7', date: '11/12/2026',
-      summary: 'Theo Boundless v1.0.10.',
+      summary: 'Việt hoá theo Boundless v1.0.10.',
       items: [
-        'Trứng của Pokémon đời mới nở ra đúng dạng đầu.',
-        'Sửa lỗi Pokémon đi theo chặn đường ở tảng đá Strength, và hình đi theo của Deerling, Unown, Burmy, Shellos, Poltchageist.',
-        'Sửa lời khuyên của Cheren, Juniper cho Pokémon đời mới và hệ Fairy (phần này vẫn là tiếng Anh).',
-        'Máy Wii có thêm mục 999 Shards.',
-        'Có bản v1.0.9-vi6 rồi thì chọn luôn ROM đó, chỉ tải 1,9 MB. Đổi tên save theo ROM mới, vào bằng save trong game (không dùng savestate).'
-      ]
+        'ROM Boundless (tiếng Anh hoặc đã Việt hoá) lên thẳng v1.0.10. Có bản v1.0.9-vi6 rồi thì chọn luôn ROM đó, chỉ tải 1,9 MB.',
+        'Bản mod Overworld vẫn dùng v1.0.9, vì bản mod đó chưa có v1.0.10.',
+        'Đổi tên save theo ROM mới và vào bằng save trong game, không dùng savestate cũ.'
+      ],
+      author: {
+        title: 'Thay đổi của tác giả trong Boundless v1.0.10',
+        link: 'https://magickappy.github.io/boundless-black-2/download/',
+        items: [
+          'Sửa lai tạo Pokémon đời mới: trứng nở ra đúng dạng đầu tiên (Kingambit → Pawniard, Sneasler → Hisuian Sneasel).',
+          'Sửa lỗi Pokémon đi theo đứng trên tảng đá Strength chặn đường người chơi, trước đây phải bay, dùng Escape Rope hoặc đi xe đạp mới thoát.',
+          'Xoá cỏ mọc trên tường ở một số bản đồ Johto.',
+          'Sửa một số Ability mới hoạt động như Ability cũ khi đi ngoài bản đồ.',
+          'AI ở Challenge Mode khá hơn một chút (bỏ Baton Pass).',
+          'Sửa lời khuyên về hệ của Cheren cho Pokémon hệ Fairy.',
+          'Sửa lời thoại về Ability của Cheren.',
+          'Sửa gợi ý tiến hoá của Juniper cho Pokémon đời mới và dạng vùng miền.',
+          'Sửa hình đi theo của Deerling/Sawsbuck theo mùa, các dạng Unown, Burmy, Shellos/Gastrodon East Sea và Poltchageist.',
+          'Sửa hình Latios hiện thành Pokémon khác trong cảnh ở Dreamyard sau Team Skull.',
+          'Thêm mã 999 Shards ở máy Wii (tác giả dự định sau này làm cách kiếm Shard thú vị hơn).',
+          'Phần cập nhật bộ chiêu vẫn đang làm.'
+        ]
+      }
     },
     {
       version: 'v1.0.9-vi6', date: '09/12/2026',
