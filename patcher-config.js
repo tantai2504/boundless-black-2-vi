@@ -12,11 +12,18 @@ window.PATCHER_CONFIG = {
   contact: { label: 'Báo lỗi qua Telegram', url: 'https://t.me/Taanstaif25' },
   /* Ảnh minh hoạ: đặt file vào thư mục img/ rồi liệt kê ở đây. Để trống thì mục Hình ảnh tự ẩn. */
   gallery: [],
+  /* Bảng "ROM dùng được" trên trang: [loại ROM, bản sẽ lên]. */
+  romTable: [
+    ['Boundless tiếng Anh', 'v1.0.10-vi7'],
+    ['Boundless Việt hoá (vi6)', 'v1.0.10-vi7'],
+    ['Black 2 gốc (USA, Europe)', 'v1.0.10-vi7'],
+    ['Bản mod Overworld, DE', 'v1.0.9-vi6']
+  ],
   patches: [
-    { shortName: 'Boundless v1.0.10 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
-    { shortName: 'Boundless Việt hoá vi6', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', note: 'Save cũ dùng tiếp được.', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
-    { shortName: 'Boundless v1.0.9 tiếng Anh', sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
-    { shortName: 'Pokémon Black 2 gốc (USA, Europe)', sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', note: 'Bản vá khá nặng, nên dùng Wi-Fi.', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
+    { shortName: 'Boundless tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
+    { shortName: 'Boundless Việt hoá (vi6)', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', note: 'Save cũ dùng tiếp được.', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
+    { shortName: 'Boundless tiếng Anh', sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
+    { shortName: 'Black 2 gốc (USA, Europe)', sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', note: 'Bản vá khá nặng, nên dùng Wi-Fi.', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
   ],
   /* Vá theo nội dung cho mọi ROM dựa trên Boundless (không cần đúng CRC cả ROM): bản mod, ROM Việt hoá cũ, ROM đã cắt.
      Mỗi phiên bản game một gói chữ (tạo bằng goi_chung/tao_goi.py, gồm cả dòng riêng của bản DE). Trang chọn gói theo

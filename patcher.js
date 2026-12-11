@@ -126,19 +126,17 @@
     var el = $(id); if (!kind) { el.hidden = true; el.innerHTML = ''; return; }
     el.className = 'status ' + kind; el.innerHTML = (ICONS[kind] || ICONS.info) + '<div><p class="s-title">' + title + '</p>' + (body ? '<p class="s-body">' + body + '</p>' : '') + '</div>'; el.hidden = false;
   }
-  function fmtMB(n) { return (n / 1048576).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' MB'; }
-  function fmtSec(ms) { var s = Math.round(ms / 1000); return s >= 60 ? Math.floor(s / 60) + ' phút ' + (s % 60) + ' giây' : s + ' giây'; }
   function progress(show, pct, text, t0) {
     $('progress-box').hidden = !show; if (!show) return;
     $('status-text').textContent = text; var f = $('bar-fill');
     if (pct == null) { f.classList.add('indeterminate'); $('percent-text').textContent = ''; } else { f.classList.remove('indeterminate'); f.style.width = Math.round(pct * 100) + '%'; $('percent-text').textContent = Math.round(pct * 100) + '%'; }
-    if (t0) elapsed(t0);
+    if (t0) elapsed();
   }
-  /* ROM dùng được: hiện tên loại ROM, nút vá ghi luôn bản sẽ lên và dung lượng phải tải. */
-  function ready(kind, title, body, ver, sizeMB) {
-    status('rom-status', kind, title, body); $('apply-label').textContent = 'Vá lên ' + ver + ' · ' + sizeMB + ' MB'; $('apply-btn').disabled = false; setStep(2);
+  /* ROM dùng được: hiện tên loại ROM, nút vá ghi luôn bản sẽ lên. */
+  function ready(kind, title, body, ver) {
+    status('rom-status', kind, title, body); $('apply-label').textContent = 'Vá lên ' + ver; $('apply-btn').disabled = false; setStep(2);
   }
-  function elapsed(t0) { $('elapsed-text').textContent = fmtSec(Date.now() - t0) + ' · Đừng đóng tab này'; }
+  function elapsed() { $('elapsed-text').textContent = 'Đừng đóng tab này'; }
   function done(url, name, title, body) {
     var a = $('download-link'); a.href = url; a.download = name; $('ex-sav').textContent = name.replace(/\.nds$/i, '.sav');
     $('result-box').hidden = false; setStep(3); status('verify-status', 'ok', title, body); progress(false);
@@ -181,18 +179,17 @@
         return;
       }
       var k = gc.kinds, base = f.name.replace(/\.nds$/i, '').replace(/\s*-VH-COMPLETE.*$/i, '').replace(/\s*-vi\d+$/i, '');
-      var oldMod = g.gameVersion !== c.gameVersion, title = (oldMod ? 'Bản mod Boundless ' : 'Boundless ') + g.gameVersion + (k.cu && !k.khac ? ', đã Việt hoá' : '');
-      var body = k.khac ? 'ROM này có sửa phần chữ. Toàn bộ chữ sẽ được thay bằng bản Việt hoá.' : 'Chỉ thay chữ và font. Save cũ dùng tiếp được.';
-      if (oldMod) body += ' Bản mod này chưa có ' + c.gameVersion + '.';
+      var oldMod = g.gameVersion !== c.gameVersion, title = oldMod ? 'Bản mod Boundless' : 'Boundless';
+      var body = k.khac ? 'Lời thoại riêng của bản mod sẽ được thay bằng bản Việt hoá.' : 'Save cũ dùng tiếp được.';
       PICK = { generic: true, gen: g, chk: gc, sizeMB: g.sizeMB, file: g.file, outName: base + ' -VH-COMPLETE.nds' };
-      ready(k.khac ? 'info' : 'ok', title, body, g.textVersion, g.sizeMB); return;
+      ready(k.khac ? 'info' : 'ok', title, body, g.textVersion); return;
     }
-    PICK = hit; ready('ok', hit.shortName || hit.sourceName, hit.note || '', c.patchVersion, hit.sizeMB);
+    PICK = hit; ready('ok', hit.shortName || hit.sourceName, hit.note || '', c.patchVersion);
   }
   async function go() {
     if (!FILE || !PICK || BUSY) return;
     BUSY = true; $('apply-btn').disabled = true; $('drop-zone').classList.add('disabled'); status('error-box'); $('result-box').hidden = true;
-    var t0 = Date.now(), tick = setInterval(function () { elapsed(t0); }, 1000);
+    var t0 = Date.now();
     try {
       if (PICK.generic) { await goGeneric(t0); return; }
       progress(true, null, 'Đang tải bản vá…', t0);
@@ -200,7 +197,7 @@
       var patch;
       if (res.body && res.headers.get('content-length')) {
         var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
-        while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, 'Đang tải bản vá (' + fmtMB(got) + ' / ' + fmtMB(tot) + ')…'); }
+        while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, 'Đang tải bản vá…'); }
         patch = new Uint8Array(got); var o = 0; chunks.forEach(function (ch) { patch.set(ch, o); o += ch.length; });
       } else patch = new Uint8Array(await res.arrayBuffer());
       progress(true, 0, 'Đang vá ROM…');
@@ -211,16 +208,16 @@
       var c = cfg();
       if (hex8(r.crc) !== c.targetCrc) throw new Error('ROM tạo ra bị sai (mã ' + hex8(r.crc) + '). Hãy tải lại trang rồi thử lại.');
       var blob = new Blob(parts, { type: 'application/octet-stream' }), url = URL.createObjectURL(blob);
-      done(url, c.outputName, 'Đã kiểm tra, ROM không lỗi', fmtMB(r.len) + ' · ' + fmtSec(Date.now() - t0) + ' · CRC32 ' + hex8(r.crc));
+      done(url, c.outputName, 'Đã kiểm tra, ROM không lỗi');
     } catch (e) {
       progress(false); status('error-box', 'error', 'Vá thất bại', esc(e && e.message || e)); $('apply-btn').disabled = false;
-    } finally { clearInterval(tick); BUSY = false; $('drop-zone').classList.remove('disabled'); }
+    } finally { BUSY = false; $('drop-zone').classList.remove('disabled'); }
   }
   async function fetchBytes(url, label) {
     var res = await fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + encodeURIComponent(cfg().patchVersion), { cache: 'no-cache' }); if (!res.ok) throw new Error('Không tải được bản vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
     if (res.body && res.headers.get('content-length')) {
       var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
-      while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, label + ' (' + fmtMB(got) + ' / ' + fmtMB(tot) + ')…'); }
+      while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, label + '…'); }
       var b = new Uint8Array(got), o = 0; chunks.forEach(function (ch) { b.set(ch, o); o += ch.length; }); return b;
     }
     return new Uint8Array(await res.arrayBuffer());
@@ -235,7 +232,7 @@
     var parts = await G.build(FILE, PICK.gen.files, bin, PICK.chk); bin = null;
     var blob = new Blob(parts, { type: 'application/octet-stream' });
     if (blob.size !== (parts.outSize || FILE.size)) throw new Error('ROM tạo ra bị sai (' + blob.size + ' byte). Hãy tải lại trang rồi thử lại.');
-    done(URL.createObjectURL(blob), PICK.outName, 'Đã kiểm tra phần Việt hoá, không lỗi', fmtMB(blob.size) + ' · ' + fmtSec(Date.now() - t0));
+    done(URL.createObjectURL(blob), PICK.outName, 'Đã kiểm tra, bản vá không lỗi');
   }
   document.addEventListener('DOMContentLoaded', function () {
     var c = cfg(), inp = $('rom-file'), drop = $('drop-zone');
@@ -247,9 +244,8 @@
     checkUpstream();
     $('badgeVer').textContent = c.patchVersion; $('badgeSub').textContent = '(' + c.updated + ')';
     if (window.matchMedia && matchMedia('(hover: none)').matches) $('dz-sub').textContent = 'File .zip phải giải nén trước';
-    var tb = document.querySelector('#roms tbody'), rows = c.patches.map(function (p) { return [p.shortName || p.sourceName, c.patchVersion, p.sizeMB]; });
-    (c.generics || []).forEach(function (g) { if (g.modName) rows.push([g.modName, g.textVersion, g.sizeMB]); });
-    rows.forEach(function (r) { tb.insertAdjacentHTML('beforeend', '<tr><th scope="row">' + esc(r[0]) + '</th><td><b>' + esc(r[1]) + '</b></td><td>' + esc(r[2]) + ' MB</td></tr>'); });
+    var tb = document.querySelector('#roms tbody'), rows = c.romTable || [];
+    rows.forEach(function (r) { tb.insertAdjacentHTML('beforeend', '<tr><th scope="row">' + esc(r[0]) + '</th><td><b>' + esc(r[1]) + '</b></td></tr>'); });
     if (c.contact && c.contact.url) { $('contact-btn').href = c.contact.url; $('contact-label').textContent = c.contact.label || 'Liên hệ'; }
     document.querySelectorAll('[data-cfg]').forEach(function (el) { el.textContent = c[el.dataset.cfg] || ''; });
     var cb = $('coffee-btn'); if (cb) cb.addEventListener('click', function () { var q = $('coffee-qr'); q.hidden = !q.hidden; cb.textContent = q.hidden ? 'Hiện mã QR' : 'Ẩn mã QR'; cb.setAttribute('aria-expanded', String(!q.hidden)); if (!q.hidden) q.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); });

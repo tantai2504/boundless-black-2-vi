@@ -36,7 +36,7 @@
       else {
         var magic = String.fromCharCode(d[0], d[1], d[2], d[3]);
         if (magic !== 'NARC' || (m.count && u16(d, 0x18) !== m.count))
-          return { ok: false, reason: 'Phần chữ khác Boundless (' + m.name + ').' };
+          return { ok: false, reason: 'ROM này khác Boundless quá nhiều.' };
         kind = 'khac';
       }
       kinds[kind] = (kinds[kind] || 0) + 1;
