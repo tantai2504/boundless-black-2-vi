@@ -19,6 +19,8 @@ window.PATCHER_CONFIG = {
     ['Black 2 gốc (USA, Europe)', 'v1.0.10-vi7'],
     ['Bản mod Overworld, DE', 'v1.0.9-vi6']
   ],
+  /* Bản "Pokémon đi trên map": vá chồng lên đúng ROM targetCrc. Tạo bằng goi_chung/ghep_map.py rồi tao_mod_map.py. */
+  mapMod: { file: 'patches/mod-map-1.0.10-vi7.bin.gz', crc: '87CFEBF0', outputName: 'Boundless Black 2 v1.0.10 (Pokemon tren map) -VH-COMPLETE.nds' },
   patches: [
     { shortName: 'Boundless tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
     { shortName: 'Boundless Việt hoá (vi6)', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', note: 'Save cũ dùng tiếp được.', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
@@ -51,6 +53,7 @@ window.PATCHER_CONFIG = {
       items: [
         'Lên theo Boundless v1.0.10.',
         'Đang chơi bản vi6: chọn luôn ROM đó, chỉ tải 1,9 MB.',
+        'Thêm lựa chọn "Pokémon đi trên map" (thử nghiệm).',
         'Bản mod Overworld, DE vẫn ở v1.0.9.'
       ],
       author: {

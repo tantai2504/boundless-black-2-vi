@@ -10,7 +10,7 @@
 <meta property="og:description" content="Vá ngay trên trình duyệt, máy tính hay điện thoại đều được.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bvp-800-la.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=gd4">
+<link rel="stylesheet" href="style.css?v=gd5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,6 +47,11 @@
         <div id="rom-status" class="status" role="status" aria-live="polite" hidden></div>
 
         <div class="step2">
+          <fieldset class="kieu" id="kieu" hidden>
+            <legend>Chọn bản muốn chơi</legend>
+            <label><input type="radio" name="kieu" value="" checked><span><b>Bản thường</b>Gặp Pokémon hoang ngẫu nhiên trong cỏ.</span></label>
+            <label><input type="radio" name="kieu" value="map"><span><b>Pokémon đi trên map</b>Thấy Pokémon hoang đi lại, chạm vào để đấu. Bản thử nghiệm.</span></label>
+          </fieldset>
           <button type="button" class="btn big" id="apply-btn" disabled><span id="apply-label">Vá ROM</span></button>
           <div id="progress-box" hidden>
             <div class="progress-head"><p id="status-text" role="status" aria-live="polite">Đang vá…</p><span id="percent-text"></span></div>
@@ -94,6 +99,7 @@
       <details class="acc"><summary>Trang báo không vá được ROM</summary><div class="acc-body"><p>File .zip, .7z phải giải nén trước. ROM cần là một trong các loại sau:</p><ul class="notes"><li>Boundless v1.0.9 hoặc <span data-cfg="gameVersion"></span>, kể cả bản mod.</li><li>Bản Việt hoá vi6 trở lên.</li><li>Pokémon Black 2 gốc (USA, Europe), đủ 512 MB, chưa cắt.</li></ul><p>Có bản khác, như Boundless v1.0.8 hay Việt hoá vi1, vi5? Hãy vá từ ROM Black 2 gốc.</p></div></details>
       <details class="acc"><summary>Đang vá thì dừng hoặc báo lỗi</summary><div class="acc-body"><p>Thường do máy thiếu bộ nhớ. Đóng bớt tab và ứng dụng rồi thử lại, hoặc vá trên máy tính rồi chép ROM sang điện thoại.</p></div></details>
       <details class="acc"><summary>Bản mod Overworld, DE có vá được không?</summary><div class="acc-body"><p>Được. Trang chỉ thay chữ và font, phần còn lại của bản mod giữ nguyên. Nếu bản mod tự sửa lời thoại, phần đó sẽ thành lời thoại của Boundless.</p><p>Bản mod đang theo v1.0.9 thì vẫn ở v1.0.9, chờ tác giả bản mod cập nhật.</p></div></details>
+      <details class="acc"><summary>Bản "Pokémon đi trên map" là gì?</summary><div class="acc-body"><p>Pokémon hoang hiện sẵn và đi lại trên map, chạm vào con nào thì đấu con đó. Nội dung khác giống bản thường, save dùng chung được.</p><p>Đang có bản Việt hoá mới nhất? Chọn lại ROM đó để thêm tính năng này. Đây là bản thử nghiệm, hãy sao lưu save trước.</p></div></details>
       <details class="acc"><summary>Sao vẫn còn chữ tiếng Anh?</summary><div class="acc-body"><p>Tên Pokémon, chiêu, đặc tính, vật phẩm và hệ được giữ tiếng Anh để dễ tra cứu. Một số lời thoại ngoài cốt truyện (Black Tower, PWT, Battle Subway, chơi online) chưa dịch.</p></div></details>
       <details class="acc"><summary>Boundless ra bản mới thì sao?</summary><div class="acc-body"><p>Trang này sẽ báo ở đầu trang. Khi có bản Việt hoá mới, vào đây vá lại, save vẫn dùng tiếp được.</p></div></details>
     </div>
@@ -119,11 +125,12 @@
 <footer class="wrap">
     <p>Boundless Black 2 do <strong>magickappy</strong> làm (<a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">trang chính thức</a>, <a href="https://magickappy.github.io/boundless-black-2/download" target="_blank" rel="noopener">bản tiếng Anh</a>). Đây là bản Việt hoá không chính thức của người hâm mộ.</p>
     <p>Font và phần lớn lời dịch kế thừa từ bản Black 2 tiếng Việt của <strong>Team PokeX thuộc AowVN - Bách Ola</strong> (<a href="https://www.aow.vn/2020/03/nds-pokemon-white-pokemon-black-2-viet.html" target="_blank" rel="noopener">bài gốc</a>).</p>
+    <p>Tính năng Pokémon đi trên map lấy từ bản mod Boundless v1.0.9 (Overworld), được chuyển sang v1.0.10.</p>
     <p>Trang không cung cấp ROM. Vui lòng không bán hay đăng lại ROM đã vá. Pokémon © Nintendo / Creatures / GAME FREAK.</p>
   </footer>
 <noscript><p class="wrap">Trang này cần bật JavaScript.</p></noscript>
-<script src="patcher-config.js?v=gd4"></script>
-<script src="generic.js?v=gd4"></script>
-<script src="patcher.js?v=gd4"></script>
+<script src="patcher-config.js?v=gd5"></script>
+<script src="generic.js?v=gd5"></script>
+<script src="patcher.js?v=gd5"></script>
 </body>
 </html>

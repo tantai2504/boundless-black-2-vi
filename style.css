@@ -45,6 +45,11 @@ h1{font-size:clamp(1.75rem,7.4vw,3.35rem);font-weight:800;line-height:1.16;lette
 .btn:disabled{background:#3b4c5a;color:#b4c3cd;cursor:not-allowed}
 .btn.big{width:100%;min-height:60px;font-size:1.15rem;--cut:18px}.btn.big span{min-width:0;overflow-wrap:anywhere}.btn.success{background:#1c8153}.btn.success:hover{background:#229863}
 
+.kieu{display:grid;gap:8px;margin:0 0 14px;padding:0;border:0;min-width:0}.kieu legend{padding:0;margin-bottom:8px;font-weight:600;font-size:.94rem}
+.kieu label{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;background:var(--panel);border:2px solid #4b4780;cursor:pointer;font-size:.88rem;line-height:1.5;color:#cfcbe9}.kieu b{display:block;font-size:1rem;font-weight:800;color:var(--on-ink)}
+.kieu label:has(:checked){border-color:var(--pick)}.kieu label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}.kieu input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:var(--pick)}
+.console:has(#progress-box:not([hidden])) .kieu{display:none}
+
 /* Hộp thoại trong game: dùng cho mọi thông báo */
 .status{display:flex;gap:12px;margin-top:14px;padding:12px 14px;background:var(--msg);color:var(--msg-text);border:2px solid var(--msg-line);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #cfd8de;border-radius:6px;font-size:.94rem;line-height:1.55}
 .status>div{min-width:0}.status .s-icon{flex:none;width:22px;height:22px;margin-top:1px;color:var(--inf)}.status .s-title{font-weight:800}.status .s-body{margin-top:2px;overflow-wrap:anywhere}.status a{color:#0b6475;font-weight:600}

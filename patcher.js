@@ -133,8 +133,9 @@
     if (t0) elapsed();
   }
   /* ROM dùng được: hiện tên loại ROM, nút vá ghi luôn bản sẽ lên. */
-  function ready(kind, title, body, ver) {
-    status('rom-status', kind, title, body); $('apply-label').textContent = 'Vá lên ' + ver; $('apply-btn').disabled = false; setStep(2);
+  function ready(kind, title, body, ver, canMap, onlyMap) {
+    var k = $('kieu'); k.hidden = !(canMap && !onlyMap && cfg().mapMod); k.querySelector('[value=""]').checked = true;
+    status('rom-status', kind, title, body); $('apply-label').textContent = onlyMap ? 'Thêm Pokémon đi trên map' : 'Vá lên ' + ver; $('apply-btn').disabled = false; setStep(2);
   }
   function elapsed() { $('elapsed-text').textContent = 'Đừng đóng tab này'; }
   function done(url, name, title, body) {
@@ -167,7 +168,8 @@
     var c = cfg(), h = hex8(CRC), hit = c.patches.filter(function (p) { return p.sourceCrc === h; })[0],
       need = 'Hãy chọn ROM Boundless v1.0.9, ' + c.gameVersion + ' hoặc Black 2 gốc (USA, Europe). Mã ROM: ' + h + '.';
     if (!hit) {
-      if (h === c.targetCrc) { status('rom-status', 'info', 'ROM này đã là bản mới nhất', 'Không cần vá lại.'); return; }
+      if (h === c.targetCrc && c.mapMod) { PICK = { self: true }; ready('ok', 'ROM này đã là bản mới nhất', 'Bạn có thể thêm Pokémon đi trên map (thử nghiệm). Save cũ dùng tiếp được.', '', true, true); return; }
+      if (h === c.targetCrc || (c.mapMod && h === c.mapMod.crc)) { status('rom-status', 'info', 'ROM này đã là bản mới nhất', 'Không cần vá lại.'); return; }
       if (!(c.generics && window.BB2VI_GENERIC)) { status('rom-status', 'error', 'Không vá được ROM này', need); return; }
       var old = (c.oldVersions || []).filter(function (o) { return o.crc === h; })[0];
       if (old) { status('rom-status', 'info', 'Bản ' + old.version + ' không vá tiếp được', 'Hãy chọn ROM Boundless tiếng Anh hoặc Black 2 gốc (USA, Europe). Save cũ vẫn dùng được.'); return; }
@@ -184,7 +186,7 @@
       PICK = { generic: true, gen: g, chk: gc, sizeMB: g.sizeMB, file: g.file, outName: base + ' -VH-COMPLETE.nds' };
       ready(k.khac ? 'info' : 'ok', title, body, g.textVersion); return;
     }
-    PICK = hit; ready('ok', hit.shortName || hit.sourceName, hit.note || '', c.patchVersion);
+    PICK = hit; ready('ok', hit.shortName || hit.sourceName, hit.note || '', c.patchVersion, true);
   }
   async function go() {
     if (!FILE || !PICK || BUSY) return;
@@ -192,6 +194,8 @@
     var t0 = Date.now();
     try {
       if (PICK.generic) { await goGeneric(t0); return; }
+      if (PICK.self) { await addMap(FILE, t0); return; }
+      var wantMap = !$('kieu').hidden && document.querySelector('input[name=kieu]:checked').value === 'map';
       progress(true, null, 'Đang tải bản vá…', t0);
       var res = await fetch(PICK.file + '?v=' + encodeURIComponent(cfg().patchVersion), { cache: 'no-cache' }); if (!res.ok) throw new Error('Không tải được bản vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
       var patch;
@@ -207,7 +211,9 @@
       flush(); patch = null; progress(true, 1, 'Đang kiểm tra…');
       var c = cfg();
       if (hex8(r.crc) !== c.targetCrc) throw new Error('ROM tạo ra bị sai (mã ' + hex8(r.crc) + '). Hãy tải lại trang rồi thử lại.');
-      var blob = new Blob(parts, { type: 'application/octet-stream' }), url = URL.createObjectURL(blob);
+      var blob = new Blob(parts, { type: 'application/octet-stream' }), url;
+      if (wantMap) { parts = null; await addMap(blob, t0); return; }
+      url = URL.createObjectURL(blob);
       done(url, c.outputName, 'Đã kiểm tra, ROM không lỗi');
     } catch (e) {
       progress(false); status('error-box', 'error', 'Vá thất bại', esc(e && e.message || e)); $('apply-btn').disabled = false;
@@ -221,6 +227,20 @@
       var b = new Uint8Array(got), o = 0; chunks.forEach(function (ch) { b.set(ch, o); o += ch.length; }); return b;
     }
     return new Uint8Array(await res.arrayBuffer());
+  }
+  /* Thay các vùng byte trong file mod lên ROM Việt hoá (src: File/Blob đúng targetCrc), rồi kiểm tra CRC cả ROM. */
+  async function addMap(src, t0) {
+    var md = cfg().mapMod;
+    progress(true, null, 'Đang thêm Pokémon trên map…', t0);
+    var b = await window.BB2VI_GENERIC.gunzip(await fetchBytes(md.file, 'Đang tải bản vá')), dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    if (dv.getUint32(0, false) !== 0x42424531) throw new Error('Bản vá tải về bị lỗi. Hãy tải lại trang rồi thử lại.');
+    var n = dv.getUint32(4, true), dp = 8 + n * 8, pos = 0, out = [];
+    for (var i = 0; i < n; i++) { var off = dv.getUint32(8 + i * 8, true), len = dv.getUint32(12 + i * 8, true); if (off > pos) out.push(src.slice(pos, off)); out.push(b.subarray(dp, dp + len)); dp += len; pos = off + len; }
+    out.push(src.slice(pos, src.size));
+    var blob = new Blob(out, { type: 'application/octet-stream' });
+    var crc = hex8(await fileCrc(blob, function (p) { progress(true, p, 'Đang kiểm tra…'); }));
+    if (crc !== md.crc) throw new Error('ROM tạo ra bị sai (mã ' + crc + '). Hãy tải lại trang rồi thử lại.');
+    done(URL.createObjectURL(blob), md.outputName, 'Đã kiểm tra, ROM không lỗi');
   }
   async function goGeneric(t0) {
     var c = cfg(), G = window.BB2VI_GENERIC;
