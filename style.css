@@ -105,3 +105,4 @@ footer.wrap::before{content:"";display:block;margin-bottom:24px;border-top:1px s
 .tabs a:hover{color:var(--on-ink);border-color:#5a7486}
 .tabs a[aria-current=page]{background:var(--pick);border-color:var(--pick);color:var(--ink)}
 .de-steps{margin:10px 0 0;padding-left:1.3em;color:var(--on-ink-2);line-height:1.55}.de-steps a{color:var(--pick)}
+.lead a{color:var(--pick)}.de-info p{margin:0 0 10px}.de-info .btn{margin-top:6px}
