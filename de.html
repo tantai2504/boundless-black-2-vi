@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Boundless Black 2 DE Việt hoá · Vá ROM trên trình duyệt</title>
+<meta name="description" content="Vá Việt hoá bản Definitive Edition (DE) của Pokémon Boundless Black 2 ngay trên trình duyệt.">
+<meta name="theme-color" content="#101a23">
+<meta property="og:title" content="Pokémon Boundless Black 2 Việt hoá">
+<meta property="og:description" content="Vá ngay trên trình duyệt, máy tính hay điện thoại đều được.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/bvp-800-la.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=de1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M12 18v-6M9 15l3-3 3 3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap">
+    <div class="bar-top">
+      <a class="brand" href="de.html" aria-label="Boundless Black 2 Việt hoá"><img src="favicon.svg" alt="" width="26" height="26"><span>Boundless Việt hoá</span></a>
+      <nav aria-label="Mục trong trang"><a href="#changelog">Cập nhật</a><a href="#faq">Hỏi đáp</a><a href="#bug-report">Báo lỗi</a><a href="#gallery" id="navGallery" hidden>Hình ảnh</a></nav>
+    </div>
+    <div id="upstream" class="status" role="status" hidden></div>
+    <nav class="tabs" aria-label="Chọn bản"><a href="./">Bản thường</a><a href="de.html" aria-current="page">Bản DE</a></nav>
+    <div class="stage">
+      <div class="intro">
+        <h1>Boundless Black&nbsp;2 DE tiếng Việt</h1>
+        <p class="lead">Bản Definitive Edition (DE): thêm chiêu mới, chỉnh EV/IV, đổi trang phục.</p>
+        <ol class="de-steps"><li>Vá Boundless tiếng Anh v1.0.10 ở <a href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/" target="_blank" rel="noopener">trang DE của tác giả</a>.</li><li>Chọn ROM DE vừa tạo ở ô "Chọn ROM DE" để Việt hoá.</li></ol>
+        <p class="ver">Bản mới nhất: <b id="badgeVer"></b> <span id="badgeSub"></span></p>
+      </div>
+
+      <section class="console" aria-label="Trình vá ROM">
+        <ol class="stepper" id="stepper" aria-label="Tiến độ">
+          <li data-step="1" class="active">1. Chọn ROM</li><li data-step="2">2. Vá</li><li data-step="3">3. Tải về</li>
+        </ol>
+        <input type="file" id="rom-file" class="sr-only" accept=".nds">
+        <label id="drop-zone" for="rom-file">
+          <svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>
+          <span class="dz-main" id="dz-main">Chọn ROM DE (.nds)</span>
+          <span class="dz-sub" id="dz-sub">Bấm hoặc kéo thả file vào đây</span>
+        </label>
+        <p class="trust"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>ROM không rời khỏi máy bạn.</span></p>
+        <div id="rom-status" class="status" role="status" aria-live="polite" hidden></div>
+
+        <div class="step2">
+          <fieldset class="kieu" id="kieu" hidden>
+            <legend>Chọn bản muốn chơi</legend>
+            <label><input type="radio" name="kieu" value="" checked><span><b>Bản thường</b>Gặp Pokémon hoang ngẫu nhiên trong cỏ.</span></label>
+            <label><input type="radio" name="kieu" value="map"><span><b>Pokémon đi trên map</b>Thấy Pokémon hoang đi lại, chạm vào để đấu. Bản thử nghiệm.</span></label>
+          </fieldset>
+          <button type="button" class="btn big" id="apply-btn" disabled><span id="apply-label">Vá ROM</span></button>
+          <div id="progress-box" hidden>
+            <div class="progress-head"><p id="status-text" role="status" aria-live="polite">Đang vá…</p><span id="percent-text"></span></div>
+            <div class="bar" aria-hidden="true"><div class="bar-fill" id="bar-fill"></div></div>
+            <p id="elapsed-text"></p>
+          </div>
+          <div id="error-box" class="status error" role="alert" hidden></div>
+        </div>
+
+        <div id="result-box" hidden>
+          <h2 class="result-head"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vá xong</h2>
+          <a id="download-link" class="btn big success" href="#" download=""><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span id="download-label">Tải ROM về</span></a>
+          <p class="dl-meta" id="download-meta">Chưa thấy file tự tải? Bấm nút trên.</p>
+          <div id="verify-status" class="status" role="status" aria-live="polite" hidden></div>
+          <div class="next-steps">
+            <p>Chơi tiếp save cũ</p>
+            <ol>
+              <li>Sao lưu file save.</li>
+              <li>Đổi tên save thành <code id="ex-sav"></code> (DraStic: đuôi .dsv).</li>
+              <li>Mở game bằng save đó. Đừng nạp savestate cũ.</li>
+            </ol>
+            <p class="more">Game không chạy? Xem <a href="#faq">hỏi đáp</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <table class="roms" id="roms"><caption>ROM dùng được</caption><thead><tr><th scope="col">ROM bạn có</th><th scope="col">Lên bản</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gallery" hidden><h2>Hình ảnh trong game</h2><div class="gallery-grid" id="gallery-grid"></div></section>
+
+  <section class="split">
+    <div class="side"><h2 id="changelog">Cập nhật</h2></div>
+    <div id="changelog-list"></div>
+  </section>
+
+  <section class="split">
+    <div class="side"><h2 id="faq">Hỏi đáp</h2></div>
+    <div class="faq">
+      <details class="acc"><summary>Có mất save không?</summary><div class="acc-body"><p>Không. Lưu bằng menu Save trong game, sao lưu file save, rồi đổi tên save trùng tên ROM mới.</p><p>Đừng nạp savestate cũ.</p></div></details>
+      <details class="acc"><summary>Save bản thường dùng cho bản DE được không?</summary><div class="acc-body"><p>Được, cả hai cùng là Boundless v1.0.10. Nhưng Pokémon đã học chiêu riêng của DE sẽ lỗi nếu mở lại bằng bản thường.</p></div></details>
+      <details class="acc"><summary>Trang báo không vá được ROM</summary><div class="acc-body"><p>Tab này chỉ nhận ROM DE v1.0.10.5 tiếng Anh, tạo từ Boundless tiếng Anh v1.0.10 ở trang của tác giả DE. File .zip, .7z phải giải nén trước.</p></div></details>
+      <details class="acc"><summary>Sao vẫn còn chữ tiếng Anh?</summary><div class="acc-body"><p>Tên Pokémon, chiêu, đặc tính, vật phẩm và hệ được giữ tiếng Anh để dễ tra cứu, kể cả chiêu mới của DE.</p></div></details>
+      <details class="acc"><summary>DE ra bản mới thì sao?</summary><div class="acc-body"><p>Chờ bản Việt hoá mới ở tab này. Bản vá chỉ dùng được với đúng bản DE ghi ở trên.</p></div></details>
+    </div>
+  </section>
+
+  <section class="ask">
+    <div>
+      <h2 id="bug-report">Báo lỗi</h2>
+      <p>Gửi <strong>ảnh chụp màn hình</strong>, kèm tên khu vực và bản ROM đang chơi.</p>
+      <a class="btn" id="contact-btn" href="https://t.me/Taanstaif25" target="_blank" rel="noopener"><span id="contact-label">Báo lỗi qua Telegram</span></a>
+    </div>
+    <div id="coffee">
+      <h2>Mời mình ly cà phê</h2>
+      <p>Bản vá miễn phí. Nếu thích, bạn có thể ủng hộ mình.</p>
+      <button type="button" class="btn plain" id="coffee-btn" aria-expanded="false" aria-controls="coffee-qr">Hiện mã QR</button>
+      <div class="coffee-qr" id="coffee-qr" hidden>
+        <img src="img/momo-qr.png" alt="Mã QR chuyển khoản MoMo / VietQR của Nguyen Tan Tai" loading="lazy">
+        <p>Quét bằng MoMo hoặc app ngân hàng. Chủ tài khoản: <strong>NGUYEN TAN TAI</strong>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+    <p>Boundless Black 2 do <strong>magickappy</strong> làm (<a href="https://pokemonboundlessblack2.com/" target="_blank" rel="noopener">trang chính thức</a>, <a href="https://magickappy.github.io/boundless-black-2/download" target="_blank" rel="noopener">bản tiếng Anh</a>). Đây là bản Việt hoá không chính thức của người hâm mộ.</p>
+    <p>Font và phần lớn lời dịch kế thừa từ bản Black 2 tiếng Việt của <strong>Team PokeX thuộc AowVN - Bách Ola</strong> (<a href="https://www.aow.vn/2020/03/nds-pokemon-white-pokemon-black-2-viet.html" target="_blank" rel="noopener">bài gốc</a>).</p>
+    <p>Bản Definitive Edition (DE) do <strong>rep0mancer</strong> làm (<a href="https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/" target="_blank" rel="noopener">trang DE</a>).</p>
+    <p>Trang không cung cấp ROM. Vui lòng không bán hay đăng lại ROM đã vá. Pokémon © Nintendo / Creatures / GAME FREAK.</p>
+  </footer>
+<noscript><p class="wrap">Trang này cần bật JavaScript.</p></noscript>
+<script src="patcher-config-de.js?v=de1"></script>
+<script src="patcher.js?v=de1"></script>
+</body>
+</html>

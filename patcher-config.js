@@ -7,6 +7,8 @@ window.PATCHER_CONFIG = {
   targetCrc: '7E39A489',
   /* ROM Việt hoá bản cũ: trang nhận ra và hướng dẫn vá lại từ ROM gốc. */
   oldVersions: [ { version: 'v1.0.9-vi5', crc: '11142D8B' }, { version: 'v1.0.9-vi1', crc: 'FA0A69E2' } ],
+  /* ROM phải vá ở trang khác: trang báo và chỉ đường. */
+  hints: [ { crc: '9BE12DE0', title: 'Đây là bản DE (Definitive Edition)', body: 'Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href="de.html">Mở tab Bản DE</a>' } ],
   /* Trang tải của tác giả: trang này tự đọc để báo khi Boundless có bản mới hơn gameVersion. */
   upstream: { page: 'https://magickappy.github.io/boundless-black-2/download/', pattern: 'boundless-black-2-v(\\d+\\.\\d+\\.\\d+)\\.xdelta' },
   contact: { label: 'Báo lỗi qua Telegram', url: 'https://t.me/Taanstaif25' },

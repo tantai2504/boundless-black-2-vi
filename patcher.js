@@ -166,11 +166,14 @@
     status('rom-status', 'loading', 'Đang kiểm tra ROM…');
     CRC = await fileCrc(f, function (p) { status('rom-status', 'loading', 'Đang kiểm tra ROM… ' + Math.round(p * 100) + '%'); });
     var c = cfg(), h = hex8(CRC), hit = c.patches.filter(function (p) { return p.sourceCrc === h; })[0],
-      need = 'Hãy chọn ROM Boundless v1.0.9, ' + c.gameVersion + ' hoặc Black 2 gốc (USA, Europe). Mã ROM: ' + h + '.';
+      need = (c.needText || 'Hãy chọn ROM Boundless v1.0.9, ' + c.gameVersion + ' hoặc Black 2 gốc (USA, Europe).') + ' Mã ROM: ' + h + '.';
+    /* ROM nhận ra được nhưng phải vá ở trang/tab khác (vd. bản DE). */
+    var hint = (c.hints || []).filter(function (x) { return x.crc === h; })[0];
+    if (!hit && hint) { status('rom-status', hint.kind || 'info', esc(hint.title), hint.body); return; }
     if (!hit) {
       if (h === c.targetCrc && c.mapMod) { PICK = { self: true }; ready('ok', 'ROM này đã là bản mới nhất', 'Bạn có thể thêm Pokémon đi trên map (thử nghiệm). Save cũ dùng tiếp được.', '', true, true); return; }
       if (h === c.targetCrc || (c.mapMod && h === c.mapMod.crc)) { status('rom-status', 'info', 'ROM này đã là bản mới nhất', 'Không cần vá lại.'); return; }
-      if (!(c.generics && window.BB2VI_GENERIC)) { status('rom-status', 'error', 'Không vá được ROM này', need); return; }
+      if (!(c.generics && c.generics.length && window.BB2VI_GENERIC)) { status('rom-status', 'error', 'Không vá được ROM này', need); return; }
       var old = (c.oldVersions || []).filter(function (o) { return o.crc === h; })[0];
       if (old) { status('rom-status', 'info', 'Bản ' + old.version + ' không vá tiếp được', 'Hãy chọn ROM Boundless tiếng Anh hoặc Black 2 gốc (USA, Europe). Save cũ vẫn dùng được.'); return; }
       status('rom-status', 'loading', 'Đang kiểm tra ROM…');
