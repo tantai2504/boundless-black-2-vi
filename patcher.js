@@ -189,7 +189,7 @@
       PICK = { generic: true, gen: g, chk: gc, sizeMB: g.sizeMB, file: g.file, outName: base + ' -VH-COMPLETE.nds' };
       ready(k.khac ? 'info' : 'ok', title, body, g.textVersion); return;
     }
-    PICK = hit; ready('ok', hit.shortName || hit.sourceName, hit.note || '', c.patchVersion, true);
+    PICK = hit; ready('ok', hit.shortName || hit.sourceName, hit.note || '', hit.patchVersion || c.patchVersion, !hit.targetCrc);
   }
   async function go() {
     if (!FILE || !PICK || BUSY) return;
@@ -199,25 +199,31 @@
       if (PICK.generic) { await goGeneric(t0); return; }
       if (PICK.self) { await addMap(FILE, t0); return; }
       var wantMap = !$('kieu').hidden && document.querySelector('input[name=kieu]:checked').value === 'map';
-      progress(true, null, 'Đang tải bản vá…', t0);
-      var res = await fetch(PICK.file + '?v=' + encodeURIComponent(cfg().patchVersion), { cache: 'no-cache' }); if (!res.ok) throw new Error('Không tải được bản vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
-      var patch;
-      if (res.body && res.headers.get('content-length')) {
-        var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
-        while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, 'Đang tải bản vá…'); }
-        patch = new Uint8Array(got); var o = 0; chunks.forEach(function (ch) { patch.set(ch, o); o += ch.length; });
-      } else patch = new Uint8Array(await res.arrayBuffer());
-      progress(true, 0, 'Đang vá ROM…');
-      var parts = [], pend = [], pendN = 0;
-      var flush = function () { if (pend.length) { parts.push(new Blob(pend)); pend = []; pendN = 0; } };
-      var r = await vcdiffDecode(patch, FILE, function (chunk) { pend.push(chunk); pendN += chunk.length; if (pendN >= (32 << 20)) flush(); }, function (p) { progress(true, p, 'Đang vá ROM…'); });
-      flush(); patch = null; progress(true, 1, 'Đang kiểm tra…');
-      var c = cfg();
-      if (hex8(r.crc) !== c.targetCrc) throw new Error('ROM tạo ra bị sai (mã ' + hex8(r.crc) + '). Hãy tải lại trang rồi thử lại.');
+      /* steps: vá nối tiếp nhiều file (ROM Việt hoá cũ -> bản kế tiếp -> ... -> bản mới nhất) */
+      var steps = PICK.steps || [PICK.file], src = FILE, parts, r, c = cfg();
+      for (var si = 0; si < steps.length; si++) {
+        var lab = steps.length > 1 ? ' (' + (si + 1) + '/' + steps.length + ')' : '';
+        progress(true, null, 'Đang tải bản vá' + lab + '…', t0);
+        var res = await fetch(steps[si] + '?v=' + encodeURIComponent(PICK.patchVersion || c.patchVersion), { cache: 'no-cache' }); if (!res.ok) throw new Error('Không tải được bản vá (HTTP ' + res.status + '). Kiểm tra mạng rồi thử lại.');
+        var patch;
+        if (res.body && res.headers.get('content-length')) {
+          var tot = +res.headers.get('content-length'), got = 0, rd = res.body.getReader(), chunks = [];
+          while (true) { var r0 = await rd.read(); if (r0.done) break; chunks.push(r0.value); got += r0.value.length; progress(true, got / tot, 'Đang tải bản vá' + lab + '…'); }
+          patch = new Uint8Array(got); var o = 0; chunks.forEach(function (ch) { patch.set(ch, o); o += ch.length; });
+        } else patch = new Uint8Array(await res.arrayBuffer());
+        progress(true, 0, 'Đang vá ROM' + lab + '…');
+        parts = []; var pend = [], pendN = 0;
+        var flush = function () { if (pend.length) { parts.push(new Blob(pend)); pend = []; pendN = 0; } };
+        r = await vcdiffDecode(patch, src, function (chunk) { pend.push(chunk); pendN += chunk.length; if (pendN >= (32 << 20)) flush(); }, function (p) { progress(true, p, 'Đang vá ROM' + lab + '…'); });
+        flush(); patch = null;
+        if (si < steps.length - 1) { src = new Blob(parts, { type: 'application/octet-stream' }); parts = null; }
+      }
+      progress(true, 1, 'Đang kiểm tra…');
+      if (hex8(r.crc) !== (PICK.targetCrc || c.targetCrc)) throw new Error('ROM tạo ra bị sai (mã ' + hex8(r.crc) + '). Hãy tải lại trang rồi thử lại.');
       var blob = new Blob(parts, { type: 'application/octet-stream' }), url;
       if (wantMap) { parts = null; await addMap(blob, t0); return; }
       url = URL.createObjectURL(blob);
-      done(url, c.outputName, 'Đã kiểm tra, ROM không lỗi');
+      done(url, PICK.outputName || c.outputName, 'Đã kiểm tra, ROM không lỗi');
     } catch (e) {
       progress(false); status('error-box', 'error', 'Vá thất bại', esc(e && e.message || e)); $('apply-btn').disabled = false;
     } finally { BUSY = false; $('drop-zone').classList.remove('disabled'); }

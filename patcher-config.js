@@ -27,6 +27,7 @@ window.PATCHER_CONFIG = {
     { shortName: 'Boundless tiếng Anh', sourceName: 'Boundless Black 2 v1.0.10 (tiếng Anh)', sourceCrc: '244B8704', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.10.xdelta', sizeMB: '3,7' },
     { shortName: 'Boundless Việt hoá (vi6)', sourceName: 'Bản Việt hoá v1.0.9-vi6 (sẽ lên game v1.0.10)', sourceCrc: 'AF481FED', note: 'Save cũ dùng tiếp được.', file: 'patches/vi7-from-vi6.xdelta', sizeMB: '1,9' },
     { shortName: 'Boundless tiếng Anh', sourceName: 'Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên game v1.0.10)', sourceCrc: '362B6CC1', note: 'Save cũ dùng tiếp được.', file: 'patches/vi-from-en-1.0.9.xdelta', sizeMB: '5,5' },
+    { shortName: 'Boundless Việt hoá (vi1)', sourceName: 'Bản Việt hoá v1.0.9-vi1 (sẽ lên game v1.0.10)', sourceCrc: 'FA0A69E2', note: 'Save cũ dùng tiếp được.', file: 'patches/vi7-from-vi1.xdelta', sizeMB: '2,3' },
     { shortName: 'Black 2 gốc (USA, Europe)', sourceName: 'Pokémon Black 2 (USA, Europe) gốc', sourceCrc: 'D4427FD1', note: 'Bản vá khá nặng, nên dùng Wi-Fi.', file: 'patches/vi-from-clean-1.0.10.xdelta', sizeMB: '80' }
   ],
   /* Vá theo nội dung cho mọi ROM dựa trên Boundless (không cần đúng CRC cả ROM): bản mod, ROM Việt hoá cũ, ROM đã cắt.
