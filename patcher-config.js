@@ -1,10 +1,10 @@
 /* Cấu hình trang vá, do cap_nhat_ban_dich.py tạo. Sửa tay được; script đọc lại từ bản đã commit. */
 window.PATCHER_CONFIG = {
   "gameVersion": "v1.1.0",
-  "patchVersion": "v1.1.0-vi8",
+  "patchVersion": "v1.1.0-vi9",
   "updated": "13/12/2026",
   "outputName": "Boundless Black 2 v1.1.0 -VH-COMPLETE.nds",
-  "targetCrc": "8E57EB27",
+  "targetCrc": "BFFCECDA",
   "oldVersions": [
     {
       "version": "v1.0.9-vi5",
@@ -28,6 +28,11 @@ window.PATCHER_CONFIG = {
       "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
     },
     {
+      "crc": "56C6418E",
+      "title": "Đây là bản DE (Definitive Edition)",
+      "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
+    },
+    {
       "crc": "6AD38DD6",
       "title": "Đây là bản DE (Definitive Edition)",
       "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
@@ -45,15 +50,15 @@ window.PATCHER_CONFIG = {
   "romTable": [
     [
       "Boundless tiếng Anh",
-      "v1.1.0-vi8"
+      "v1.1.0-vi9"
     ],
     [
-      "Boundless Việt hoá (vi1, vi6, vi7)",
-      "v1.1.0-vi8"
+      "Boundless Việt hoá (vi1, vi6, vi7, vi8)",
+      "v1.1.0-vi9"
     ],
     [
       "Black 2 gốc (USA, Europe)",
-      "v1.1.0-vi8"
+      "v1.1.0-vi9"
     ],
     [
       "Bản mod Overworld, DE",
@@ -70,12 +75,12 @@ window.PATCHER_CONFIG = {
       "sizeMB": "3,7"
     },
     {
-      "shortName": "Boundless Việt hoá (vi7)",
-      "sourceName": "Bản Việt hoá v1.0.10-vi7 (sẽ lên v1.1.0-vi8)",
-      "sourceCrc": "7E39A489",
+      "shortName": "Boundless Việt hoá (vi8)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi8 (sẽ lên v1.1.0-vi9)",
+      "sourceCrc": "8E57EB27",
       "note": "Save cũ dùng tiếp được.",
-      "file": "patches/vi8-from-vi7.xdelta",
-      "sizeMB": "5,8"
+      "file": "patches/vi9-from-vi8.xdelta",
+      "sizeMB": "0,1"
     },
     {
       "shortName": "Boundless tiếng Anh",
@@ -86,39 +91,54 @@ window.PATCHER_CONFIG = {
       "sizeMB": "9,3"
     },
     {
+      "shortName": "Boundless Việt hoá (vi7)",
+      "sourceName": "Bản Việt hoá v1.0.10-vi7 (sẽ lên v1.1.0-vi9)",
+      "sourceCrc": "7E39A489",
+      "note": "Save cũ dùng tiếp được.",
+      "file": "patches/vi8-from-vi7.xdelta",
+      "sizeMB": "5,8",
+      "steps": [
+        "patches/vi8-from-vi7.xdelta",
+        "patches/vi9-from-vi8.xdelta"
+      ]
+    },
+    {
       "shortName": "Boundless Việt hoá (vi6)",
-      "sourceName": "Bản Việt hoá v1.0.9-vi6 (sẽ lên v1.1.0-vi8)",
+      "sourceName": "Bản Việt hoá v1.0.9-vi6 (sẽ lên v1.1.0-vi9)",
       "sourceCrc": "AF481FED",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi7-from-vi6.xdelta",
       "sizeMB": "7,7",
       "steps": [
         "patches/vi7-from-vi6.xdelta",
-        "patches/vi8-from-vi7.xdelta"
+        "patches/vi8-from-vi7.xdelta",
+        "patches/vi9-from-vi8.xdelta"
       ]
     },
     {
       "shortName": "Boundless tiếng Anh",
-      "sourceName": "Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên v1.1.0-vi8)",
+      "sourceName": "Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên v1.1.0-vi9)",
       "sourceCrc": "362B6CC1",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi-from-en-1.0.9.xdelta",
       "sizeMB": "11,3",
       "steps": [
         "patches/vi-from-en-1.0.9.xdelta",
-        "patches/vi8-from-vi7.xdelta"
+        "patches/vi8-from-vi7.xdelta",
+        "patches/vi9-from-vi8.xdelta"
       ]
     },
     {
       "shortName": "Boundless Việt hoá (vi1)",
-      "sourceName": "Bản Việt hoá v1.0.9-vi1 (sẽ lên v1.1.0-vi8)",
+      "sourceName": "Bản Việt hoá v1.0.9-vi1 (sẽ lên v1.1.0-vi9)",
       "sourceCrc": "FA0A69E2",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi7-from-vi1.xdelta",
       "sizeMB": "8,1",
       "steps": [
         "patches/vi7-from-vi1.xdelta",
-        "patches/vi8-from-vi7.xdelta"
+        "patches/vi8-from-vi7.xdelta",
+        "patches/vi9-from-vi8.xdelta"
       ]
     },
     {
@@ -133,7 +153,7 @@ window.PATCHER_CONFIG = {
   "generics": [
     {
       "gameVersion": "v1.1.0",
-      "textVersion": "v1.1.0-vi8",
+      "textVersion": "v1.1.0-vi9",
       "file": "patches/vi-files-1.1.0.bin.gz",
       "sizeMB": "7,3",
       "probes": {
@@ -153,10 +173,12 @@ window.PATCHER_CONFIG = {
           "srcCrc": "370F1440",
           "count": 496,
           "oldCrcs": [
+            "91384ACE",
+            "DA4FDF51",
             "878715ED"
           ],
-          "size": 6140468,
-          "crc": "DA4FDF51",
+          "size": 6133048,
+          "crc": "95DC2059",
           "off": 0
         },
         {
@@ -166,11 +188,13 @@ window.PATCHER_CONFIG = {
           "srcCrc": "BB6F0AB1",
           "count": 941,
           "oldCrcs": [
+            "34ADA50F",
+            "CEC4B042",
             "60B8C1B3"
           ],
-          "size": 3142220,
-          "crc": "CEC4B042",
-          "off": 6140468
+          "size": 3141896,
+          "crc": "30B080EE",
+          "off": 6133048
         },
         {
           "name": "a/0/2/3",
@@ -181,7 +205,7 @@ window.PATCHER_CONFIG = {
           "oldCrcs": [],
           "size": 650120,
           "crc": "2E49CFCD",
-          "off": 9282688
+          "off": 9274944
         }
       ]
     },
@@ -303,6 +327,15 @@ window.PATCHER_CONFIG = {
     }
   ],
   "changelog": [
+    {
+      "version": "v1.1.0-vi9",
+      "date": "13/12/2026",
+      "items": [
+        "Dịch tay lại 170 câu mới của v1.1.0 thay cho bản dịch máy: thoại Giáo sư Elm, Iono, mô tả chiêu mới, câu trong trận.",
+        "Đang chơi bản vi8: chọn luôn ROM đó, tải rất nhẹ.",
+        "Bản Việt hoá cũ và Boundless tiếng Anh cũ vẫn vá thẳng lên bản mới."
+      ]
+    },
     {
       "version": "v1.1.0-vi8",
       "date": "13/12/2026",
