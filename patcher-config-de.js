@@ -3,7 +3,7 @@ window.PATCHER_CONFIG = {
   gameVersion: "DE v1.1.0.5",
   patchVersion: "DE-1.1.0.5-vi9",
   updated: "14/12/2026",
-  outputName: "Boundless Black 2 v1.1.0 DE -VH-COMPLETE.nds",
+  outputName: "Boundless Black 2 DE v1.1.0.5 -VH-COMPLETE.nds",
   targetCrc: "9A434667",
   needText: "Hãy chọn ROM Boundless DE v1.1.0.5 (tiếng Anh), tạo từ trang của tác giả DE.",
   hints: [
@@ -45,9 +45,9 @@ window.PATCHER_CONFIG = {
   ],
   patches: [
     {"shortName": "Boundless DE v1.1.0.5", "sourceName": "Boundless Black 2 DE v1.1.0.5 (tiếng Anh)", "sourceCrc": "7374B69C", "note": "Save cũ dùng tiếp được.", "file": "patches/vi-de-1105-vi9.xdelta", "sizeMB": "10,3"},
-    {"shortName": "Boundless DE v1.1.0.4", "sourceName": "Boundless Black 2 DE v1.1.0.4 (tiếng Anh)", "sourceCrc": "CA26CE43", "note": "Bản DE cũ. Muốn có DE v1.1.0.5 thì tạo lại ở trang tác giả DE.", "file": "patches/vi-de-1104-vi9.xdelta", "sizeMB": "10,3", "targetCrc": "D0C3B300", "patchVersion": "DE-1.1.0.4-vi9", "outputName": "Boundless Black 2 v1.1.0 DE -VH-COMPLETE.nds"},
-    {"shortName": "Boundless DE v1.1.0.1", "sourceName": "Boundless Black 2 DE v1.1.0.1 (tiếng Anh)", "sourceCrc": "4C233CCD", "note": "Bản DE cũ. Muốn có DE v1.1.0.5 thì tạo lại ở trang tác giả DE.", "file": "patches/vi-de-1101-vi9.xdelta", "sizeMB": "10,3", "targetCrc": "56C6418E", "patchVersion": "DE-1.1.0.1-vi9", "outputName": "Boundless Black 2 v1.1.0 DE -VH-COMPLETE.nds"},
-    {"shortName": "Boundless DE v1.0.10.5", "sourceName": "Boundless Black 2 DE v1.0.10.5 (tiếng Anh)", "sourceCrc": "9BE12DE0", "note": "Bản DE cũ. Muốn có DE v1.1.0.5 thì tạo lại ở trang tác giả DE.", "file": "patches/vi-de-10105.xdelta", "sizeMB": "3,6", "targetCrc": "A3BA3746", "patchVersion": "DE-1.0.10.5-vi7", "outputName": "Boundless Black 2 v1.0.10 DE -VH-COMPLETE.nds"}
+    {"shortName": "Boundless DE v1.1.0.4", "sourceName": "Boundless Black 2 DE v1.1.0.4 (tiếng Anh)", "sourceCrc": "CA26CE43", "note": "Bản DE cũ. Muốn có DE v1.1.0.5 thì tạo lại ở trang tác giả DE.", "file": "patches/vi-de-1104-vi9.xdelta", "sizeMB": "10,3", "targetCrc": "D0C3B300", "patchVersion": "DE-1.1.0.4-vi9", "outputName": "Boundless Black 2 DE v1.1.0.4 -VH-COMPLETE.nds"},
+    {"shortName": "Boundless DE v1.1.0.1", "sourceName": "Boundless Black 2 DE v1.1.0.1 (tiếng Anh)", "sourceCrc": "4C233CCD", "note": "Bản DE cũ. Muốn có DE v1.1.0.5 thì tạo lại ở trang tác giả DE.", "file": "patches/vi-de-1101-vi9.xdelta", "sizeMB": "10,3", "targetCrc": "56C6418E", "patchVersion": "DE-1.1.0.1-vi9", "outputName": "Boundless Black 2 DE v1.1.0.1 -VH-COMPLETE.nds"},
+    {"shortName": "Boundless DE v1.0.10.5", "sourceName": "Boundless Black 2 DE v1.0.10.5 (tiếng Anh)", "sourceCrc": "9BE12DE0", "note": "Bản DE cũ. Muốn có DE v1.1.0.5 thì tạo lại ở trang tác giả DE.", "file": "patches/vi-de-10105.xdelta", "sizeMB": "3,6", "targetCrc": "A3BA3746", "patchVersion": "DE-1.0.10.5-vi7", "outputName": "Boundless Black 2 DE v1.0.10.5 -VH-COMPLETE.nds"}
   ],
   changelog: [
     {"version": "DE-1.1.0.5-vi9", "date": "14/12/2026", "items": ["Lên theo DE v1.1.0.5 (Boundless v1.1.0).", "Phần riêng của DE vẫn được dịch.", "ROM DE bản cũ vẫn vá được ở đây."], "author": {"title": "DE v1.1.0.5 có gì mới", "link": "https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/", "items": ["Xem đầy đủ các thay đổi ở trang của tác giả DE."]}},
