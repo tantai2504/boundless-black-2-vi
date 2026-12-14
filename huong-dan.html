@@ -7,7 +7,7 @@
 <meta name="description" content="Cách vá Boundless Black 2 tiếng Việt trên trình duyệt và cách chơi trên máy tính, điện thoại.">
 <meta name="theme-color" content="#101a23">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=bai1">
+<link rel="stylesheet" href="style.css?v=bai2">
 </head>
 <body>
 <header class="top">
@@ -76,15 +76,66 @@
   </section>
 
   <section class="split">
-    <div class="side"><h2>Giữ save khi lên bản mới</h2></div>
+    <div class="side"><h2 id="save">File save là gì?</h2></div>
+    <div>
+      <p>Mỗi lần bạn chọn <b>Lưu game</b> (Save) trong menu của game, giả lập ghi tiến trình vào một file riêng gọi là <b>file save</b>.</p>
+      <ul class="notes">
+        <li>File save có <b>tên trùng tên ROM</b>, chỉ khác đuôi. Ví dụ ROM <code>Boundless.nds</code> thì save là <code>Boundless.sav</code>.</li>
+        <li>Đuôi file: <b>.sav</b> (melonDS, TWiLight Menu++), <b>.dsv</b> (DraStic).</li>
+        <li>Giả lập tìm save <b>theo tên</b>. ROM đổi tên mà save không đổi theo thì game sẽ như chơi mới. Đây là lỗi hay gặp nhất.</li>
+      </ul>
+      <p><b>Savestate khác file save.</b> Savestate là "lưu nhanh" của giả lập (nút Save state, phím F1–F8...). Savestate <b>không mang sang ROM mới được</b>, nạp vào dễ bị đứng hoặc đen màn hình. Trước khi lên bản mới, luôn lưu bằng menu Save trong game.</p>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="side"><h2>Tìm file save ở đâu?</h2></div>
+    <div class="faq">
+      <details class="acc"><summary>melonDS trên máy tính</summary><div class="acc-body"><p>File .sav nằm <strong>cùng thư mục với ROM</strong>, tên trùng tên ROM.</p><p>Không thấy? Trong melonDS mở <strong>Config → Path settings</strong> xem ô thư mục save.</p><p>Windows hay ẩn đuôi file, dễ đổi tên nhầm thành <code>.sav.sav</code>. Trong File Explorer bấm <strong>View (Xem)</strong>, tích <strong>File name extensions (Phần mở rộng tên tệp)</strong> để thấy đuôi.</p></div></details>
+      <details class="acc"><summary>DraStic trên Android</summary><div class="acc-body"><p>File save đuôi <strong>.dsv</strong>, nằm trong thư mục <strong>DraStic → backup</strong> (thư mục DraStic bạn chọn lúc cài, thường ở bộ nhớ trong).</p><p>Savestate nằm trong <strong>DraStic → savestates</strong>, không cần chép.</p><p>Dùng ứng dụng quản lý tệp (Files, ZArchiver...) để chép và đổi tên.</p></div></details>
+      <details class="acc"><summary>TWiLight Menu++ trên 3DS, DSi</summary><div class="acc-body"><p>File .sav nằm trong thư mục <strong>saves</strong>, ngay trong thư mục chứa ROM trên thẻ nhớ.</p></div></details>
+      <details class="acc"><summary>Giả lập khác</summary><div class="acc-body"><p>Tìm file .sav có tên trùng tên ROM: thường nằm cạnh ROM hoặc trong thư mục save của giả lập (xem trong phần cài đặt).</p></div></details>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="side"><h2 id="len-ban-moi">Lên bản mới mà vẫn giữ save</h2></div>
     <div>
       <ol class="buoc">
-        <li>Trong game, lưu bằng menu <b>Save</b>.</li>
-        <li>Sao lưu file save (đuôi .sav, DraStic là .dsv).</li>
-        <li>Vá ROM mới, rồi đổi tên save trùng tên ROM mới.</li>
-        <li>Vào game bằng <b>Continue</b>.</li>
+        <li>Mở game bản cũ, vào menu, chọn <b>Lưu game</b>. Rồi tắt hẳn giả lập.</li>
+        <li><b>Sao lưu bản cũ:</b> tạo thư mục mới, ví dụ <code>Ban cu</code>. <b>Chép</b> (không phải cắt) ROM cũ và file save cũ vào đó.</li>
+        <li>Vá ROM mới ở trang này. Đặt ROM mới vào cùng thư mục với ROM cũ.</li>
+        <li>Chép thêm một bản file save cũ, rồi <b>đổi tên bản chép trùng tên ROM mới</b>. Ví dụ:
+          <ul class="notes">
+            <li>ROM mới: <code>Boundless Black 2 DE v1.1.0.5 -VH-COMPLETE.nds</code></li>
+            <li>Save phải là: <code>Boundless Black 2 DE v1.1.0.5 -VH-COMPLETE.sav</code> (DraStic: đuôi <code>.dsv</code>)</li>
+          </ul>
+        </li>
+        <li>Mở ROM mới, chọn <b>Continue (Tiếp tục)</b>. Không nạp savestate.</li>
+        <li>Thấy đúng tên nhân vật, đúng đội hình là xong. Nhớ <b>Lưu game</b> một lần trong bản mới.</li>
       </ol>
-      <p><b>Đừng nạp savestate cũ</b> (lưu nhanh của giả lập). Savestate không dùng được khi đổi ROM.</p>
+      <p>Mẹo: muốn đỡ phải đổi tên save mỗi lần, đổi tên ROM mới thành đúng tên ROM cũ (sau khi đã sao lưu bản cũ). Khi đó save cũ dùng luôn.</p>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="side"><h2>Muốn quay lại bản cũ</h2></div>
+    <div>
+      <ol class="buoc">
+        <li>Mở thư mục <code>Ban cu</code> đã sao lưu ở trên.</li>
+        <li>Mở ROM cũ trong đó. Save cũ đi kèm, tên đã trùng sẵn.</li>
+      </ol>
+      <p>Save đã chơi ở bản mới có thể <b>không mở được ở bản cũ</b>, nhất là save bản DE mở bằng bản thường. Vì vậy luôn giữ một bản save cũ đã sao lưu.</p>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="side"><h2>Lỗi hay gặp về save</h2></div>
+    <div class="faq">
+      <details class="acc"><summary>Vào game chỉ có New Game, mất hết tiến trình</summary><div class="acc-body"><p>Save chưa trùng tên ROM. Kiểm tra lại từng chữ, dấu cách, và đuôi file: phải là <code>.sav</code> (DraStic <code>.dsv</code>), không phải <code>.sav.sav</code> hay <code>.nds.sav</code>.</p><p>Save vẫn còn nguyên, đổi tên đúng là chơi tiếp được. Đừng bấm New Game rồi lưu, sẽ ghi đè save.</p></div></details>
+      <details class="acc"><summary>Mất mấy giờ chơi gần nhất</summary><div class="acc-body"><p>Bạn đã dùng savestate mà chưa lưu bằng menu Save trong game. Mở lại <strong>ROM cũ</strong>, nạp savestate đó, chọn <strong>Lưu game</strong> trong menu, tắt giả lập. Rồi làm lại các bước lên bản mới.</p></div></details>
+      <details class="acc"><summary>Lên bản mới thì đứng hình hoặc đen màn hình</summary><div class="acc-body"><p>Thường do nạp savestate cũ. Tắt hẳn giả lập, mở lại ROM mới và vào bằng Continue.</p><p>Vẫn lỗi? Quay lại bản cũ như hướng dẫn ở trên và báo lỗi cho mình.</p></div></details>
+      <details class="acc"><summary>Đổi giả lập (DraStic ↔ melonDS)</summary><div class="acc-body"><p>File save của DraStic (.dsv) và melonDS (.sav) hơi khác nhau, đổi đuôi chưa chắc dùng được. Nên chơi tiếp trên cùng một giả lập, hoặc nhắn mình qua Telegram để được hỗ trợ.</p></div></details>
     </div>
   </section>
 
