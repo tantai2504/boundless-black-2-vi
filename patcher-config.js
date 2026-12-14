@@ -36,6 +36,26 @@ window.PATCHER_CONFIG = {
       "crc": "6AD38DD6",
       "title": "Đây là bản DE (Definitive Edition)",
       "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
+    },
+    {
+      "crc": "CA26CE43",
+      "title": "Đây là bản DE (Definitive Edition)",
+      "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
+    },
+    {
+      "crc": "D0C3B300",
+      "title": "Đây là bản DE (Definitive Edition)",
+      "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
+    },
+    {
+      "crc": "6991CBDF",
+      "title": "Đây là bản DE (Definitive Edition)",
+      "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
+    },
+    {
+      "crc": "7374B69C",
+      "title": "Đây là bản DE (Definitive Edition)",
+      "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
     }
   ],
   "upstream": {
