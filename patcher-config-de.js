@@ -4,7 +4,7 @@ window.PATCHER_CONFIG = {
   patchVersion: "DE-1.1.0.5-vi9",
   updated: "14/12/2026",
   outputName: "Boundless Black 2 v1.1.0 DE -VH-COMPLETE.nds",
-  targetCrc: "6991CBDF",
+  targetCrc: "9A434667",
   needText: "Hãy chọn ROM Boundless DE v1.1.0.5 (tiếng Anh), tạo từ trang của tác giả DE.",
   hints: [
     {"crc": "362B6CC1", "title": "Đây là Boundless tiếng Anh, chưa có DE", "body": "Tạo ROM DE ở <a href=\"https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/\" target=\"_blank\" rel=\"noopener\">trang của tác giả DE</a> trước (cần Boundless tiếng Anh v1.1.0), rồi chọn ROM DE vừa tạo ở đây. Muốn bản thường thì <a href=\"./\">quay lại tab Bản thường</a>."},
@@ -15,6 +15,7 @@ window.PATCHER_CONFIG = {
     {"crc": "A3BA3746", "title": "Đây là bản Việt hoá DE-1.0.10.5-vi7 (DE cũ)", "body": "Muốn lên DE v1.1.0.5: tạo ROM DE mới ở <a href=\"https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/\" target=\"_blank\" rel=\"noopener\">trang của tác giả DE</a> (từ Boundless tiếng Anh v1.1.0), rồi vá lại ở đây. Save cũ dùng tiếp được."},
     {"crc": "56C6418E", "title": "Đây là bản Việt hoá DE-1.1.0.1-vi9 (DE cũ)", "body": "Muốn lên DE v1.1.0.5: tạo ROM DE mới ở <a href=\"https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/\" target=\"_blank\" rel=\"noopener\">trang của tác giả DE</a> (từ Boundless tiếng Anh v1.1.0), rồi vá lại ở đây. Save cũ dùng tiếp được."},
     {"crc": "D0C3B300", "title": "Đây là bản Việt hoá DE-1.1.0.4-vi9 (DE cũ)", "body": "Muốn lên DE v1.1.0.5: tạo ROM DE mới ở <a href=\"https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/\" target=\"_blank\" rel=\"noopener\">trang của tác giả DE</a> (từ Boundless tiếng Anh v1.1.0), rồi vá lại ở đây. Save cũ dùng tiếp được."},
+    {"crc": "6991CBDF", "title": "Đây là bản Việt hoá DE cũ hơn", "body": "Hãy chọn ROM DE v1.1.0.5 tiếng Anh (chưa Việt hoá) để vá lại bản mới nhất. Save cũ dùng tiếp được."},
     {"crc": "6AD38DD6", "title": "Đây là bản Việt hoá DE cũ hơn", "body": "Hãy chọn ROM DE v1.1.0.5 tiếng Anh (chưa Việt hoá) để vá lại bản mới nhất. Save cũ dùng tiếp được."},
     {"crc": "1A050D6D", "title": "Bản DE cũ này chưa có Việt hoá", "body": "Hãy tạo DE v1.1.0.5 ở <a href=\"https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/\" target=\"_blank\" rel=\"noopener\">trang của tác giả DE</a> (từ Boundless tiếng Anh v1.1.0), rồi chọn ROM đó ở đây."},
     {"crc": "2B939A50", "title": "Bản DE cũ này chưa có Việt hoá", "body": "Hãy tạo DE v1.1.0.5 ở <a href=\"https://rep0mancer.github.io/boundless-black-2-graf-keks-definitive-edition/\" target=\"_blank\" rel=\"noopener\">trang của tác giả DE</a> (từ Boundless tiếng Anh v1.1.0), rồi chọn ROM đó ở đây."},
