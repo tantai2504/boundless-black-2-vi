@@ -4,7 +4,7 @@ window.PATCHER_CONFIG = {
   "patchVersion": "v1.1.0-vi10",
   "updated": "30/12/2026",
   "outputName": "Boundless Black 2 v1.1.0 -VH-COMPLETE.nds",
-  "targetCrc": "7C4B367E",
+  "targetCrc": "E3D58BC4",
   "oldVersions": [
     {
       "version": "v1.0.9-vi5",
@@ -81,6 +81,11 @@ window.PATCHER_CONFIG = {
       "crc": "EB679B61",
       "title": "Đây là bản DE (Definitive Edition)",
       "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
+    },
+    {
+      "crc": "9C7EC0F6",
+      "title": "Đây là bản DE (Definitive Edition)",
+      "body": "Bản DE vá ở tab riêng để giữ chiêu mới của DE. <a href=\"de.html\">Mở tab Bản DE</a>"
     }
   ],
   "upstream": {
@@ -98,7 +103,7 @@ window.PATCHER_CONFIG = {
       "v1.1.0-vi10"
     ],
     [
-      "Boundless Việt hoá (vi1, vi6, vi7, vi8, vi9)",
+      "Boundless Việt hoá (vi1, vi6, vi7, vi8, vi9, vi10)",
       "v1.1.0-vi10"
     ],
     [
@@ -120,12 +125,12 @@ window.PATCHER_CONFIG = {
       "sizeMB": "3,7"
     },
     {
-      "shortName": "Boundless Việt hoá (vi9)",
-      "sourceName": "Bản Việt hoá v1.1.0-vi9 (sẽ lên v1.1.0-vi10)",
-      "sourceCrc": "BFFCECDA",
+      "shortName": "Boundless Việt hoá (vi10 bản đầu)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi10 bản đầu (sẽ lên bản vi10 mới nhất)",
+      "sourceCrc": "7C4B367E",
       "note": "Save cũ dùng tiếp được.",
-      "file": "patches/vi10-from-vi9.xdelta",
-      "sizeMB": "0,6"
+      "file": "patches/vi10b-from-vi10.xdelta",
+      "sizeMB": "0,1"
     },
     {
       "shortName": "Boundless tiếng Anh",
@@ -136,15 +141,28 @@ window.PATCHER_CONFIG = {
       "sizeMB": "9,3"
     },
     {
+      "shortName": "Boundless Việt hoá (vi9)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi9 (sẽ lên v1.1.0-vi10)",
+      "sourceCrc": "BFFCECDA",
+      "note": "Save cũ dùng tiếp được.",
+      "file": "patches/vi10-from-vi9.xdelta",
+      "sizeMB": "0,7",
+      "steps": [
+        "patches/vi10-from-vi9.xdelta",
+        "patches/vi10b-from-vi10.xdelta"
+      ]
+    },
+    {
       "shortName": "Boundless Việt hoá (vi8)",
       "sourceName": "Bản Việt hoá v1.1.0-vi8 (sẽ lên v1.1.0-vi10)",
       "sourceCrc": "8E57EB27",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi9-from-vi8.xdelta",
-      "sizeMB": "0,7",
+      "sizeMB": "0,8",
       "steps": [
         "patches/vi9-from-vi8.xdelta",
-        "patches/vi10-from-vi9.xdelta"
+        "patches/vi10-from-vi9.xdelta",
+        "patches/vi10b-from-vi10.xdelta"
       ]
     },
     {
@@ -153,11 +171,12 @@ window.PATCHER_CONFIG = {
       "sourceCrc": "7E39A489",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi8-from-vi7.xdelta",
-      "sizeMB": "6,5",
+      "sizeMB": "6,6",
       "steps": [
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
-        "patches/vi10-from-vi9.xdelta"
+        "patches/vi10-from-vi9.xdelta",
+        "patches/vi10b-from-vi10.xdelta"
       ]
     },
     {
@@ -166,12 +185,13 @@ window.PATCHER_CONFIG = {
       "sourceCrc": "AF481FED",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi7-from-vi6.xdelta",
-      "sizeMB": "8,4",
+      "sizeMB": "8,5",
       "steps": [
         "patches/vi7-from-vi6.xdelta",
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
-        "patches/vi10-from-vi9.xdelta"
+        "patches/vi10-from-vi9.xdelta",
+        "patches/vi10b-from-vi10.xdelta"
       ]
     },
     {
@@ -180,12 +200,13 @@ window.PATCHER_CONFIG = {
       "sourceCrc": "362B6CC1",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi-from-en-1.0.9.xdelta",
-      "sizeMB": "12",
+      "sizeMB": "12,1",
       "steps": [
         "patches/vi-from-en-1.0.9.xdelta",
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
-        "patches/vi10-from-vi9.xdelta"
+        "patches/vi10-from-vi9.xdelta",
+        "patches/vi10b-from-vi10.xdelta"
       ]
     },
     {
@@ -194,12 +215,13 @@ window.PATCHER_CONFIG = {
       "sourceCrc": "FA0A69E2",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi7-from-vi1.xdelta",
-      "sizeMB": "8,8",
+      "sizeMB": "8,9",
       "steps": [
         "patches/vi7-from-vi1.xdelta",
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
-        "patches/vi10-from-vi9.xdelta"
+        "patches/vi10-from-vi9.xdelta",
+        "patches/vi10b-from-vi10.xdelta"
       ]
     },
     {
@@ -234,14 +256,16 @@ window.PATCHER_CONFIG = {
           "srcCrc": "370F1440",
           "count": 496,
           "oldCrcs": [
+            "54A70E72",
+            "8E6A2661",
             "F9142BB6",
             "95DC2059",
             "91384ACE",
             "DA4FDF51",
             "878715ED"
           ],
-          "size": 6127180,
-          "crc": "8E6A2661",
+          "size": 6126860,
+          "crc": "CA6F2591",
           "off": 0
         },
         {
@@ -259,7 +283,7 @@ window.PATCHER_CONFIG = {
           ],
           "size": 3134132,
           "crc": "84A66D84",
-          "off": 6127180
+          "off": 6126860
         },
         {
           "name": "a/0/2/3",
@@ -270,7 +294,7 @@ window.PATCHER_CONFIG = {
           "oldCrcs": [],
           "size": 650120,
           "crc": "2E49CFCD",
-          "off": 9261312
+          "off": 9260992
         }
       ]
     },
@@ -396,8 +420,9 @@ window.PATCHER_CONFIG = {
       "version": "v1.1.0-vi10",
       "date": "30/12/2026",
       "items": [
-        "Dịch thêm 9 câu mới.",
-        "Đang chơi bản vi9: chọn luôn ROM đó, chỉ tải 0,6 MB.",
+        "Chia lại dòng cho gần 13.600 câu: chữ vừa khung, đều hai bên.",
+        "Viết gọn các câu bị tràn khung, sửa chữ hỏng trong thoại.",
+        "Đang chơi bản vi9: chọn luôn ROM đó, tải rất nhẹ.",
         "Bản Việt hoá cũ và Boundless tiếng Anh cũ vẫn vá thẳng lên bản mới.",
         "Bản mod Overworld, DE vẫn ở v1.0.9."
       ]
