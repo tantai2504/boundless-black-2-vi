@@ -514,7 +514,33 @@ window.PATCHER_CONFIG = {
         "Tạm ẩn lựa chọn Pokémon đi trên map, sẽ mở lại sau.",
         "Bản Việt hoá cũ và Boundless tiếng Anh cũ vẫn vá thẳng lên bản mới.",
         "Bản DE: vá ở tab DE."
-      ]
+      ],
+      "author": {
+        "title": "Boundless v1.1.1 có gì mới",
+        "link": "https://magickappy.github.io/boundless-black-2/download/",
+        "items": [
+          "Mở lại GTS và Mystery Gift. Quà Năm Mới: Shiny Jirachi (Mystery Gift → Receive Gift → Get via Nintendo WFC, cần mạng).",
+          "Icon Pokémon nét hơn (có cả icon Shiny), sửa màu hơn 300 hình trong trận (rõ nhất là Origin Forme Dialga, Mega Delphox).",
+          "Trainer và Pokémon huyền thoại đứng yên từ Gen 1–5 có nhạc nền riêng đúng chuẩn (trừ vài ngoại lệ).",
+          "Thêm bật/tắt EXP. ALL trong Options (mặc định bật).",
+          "Hết chớp màn hình trong trận có nhạc phát trực tuyến.",
+          "Sửa hình Dreepy bị quay ngược, bóng của Pokémon đi theo mất trên một ô gạch.",
+          "Sửa lính Team Flare bị tàng hình ở Goldenrod.",
+          "Sửa hình và Pokémon đi theo ở vài dạng đực/cái, hết đứng hình Pokémon đi theo trong Chargestone Cave.",
+          "Hình Pokémon đời mới chuyển động chậm lại khi bị tê liệt, đóng băng hoặc ngủ, đúng như game gốc.",
+          "Sửa ô báo Ability của Mega Excadrill bị kẹt, sửa mô tả chiêu Fickle Beam của Hydrapple.",
+          "Dragon Darts đánh trúng cả hai mục tiêu. Struggle không còn bị tính là hệ Fairy.",
+          "Primal Reversion không còn làm hỏng thanh HP trong trận 3v3.",
+          "Life Dew hồi máu cho đồng minh đúng cách. Oblivion Wing đánh được mọi mục tiêu trong trận 3v3.",
+          "Leek (The Stick) tăng tỉ lệ chí mạng cho Sirfetch'd.",
+          "Sắp xếp túi đồ chạy được với vật phẩm mới. Tìm kiếm trong PC dùng được.",
+          "Trao đổi Pokémon đời mới chạy bình thường (cả hai người cùng dùng bản 1.1.1).",
+          "Sửa danh sách cấm bị lỗi ở PWT và vài nơi khác.",
+          "Sửa nhà trẻ hiện cấp quá 100 (chỉ lỗi hiển thị), sửa tiếng kêu sai ở vài dạng Pokémon.",
+          "Mang lại các đĩa Genesect Drive từ White 2: nói chuyện với nhà khoa học ở P2 Lab (nếu đã xem đoạn phim ở đó).",
+          "Sửa lỗi Surf dưới gầm cầu ở Johto, và cái ao ở Route 31 không có Pokémon hoang."
+        ]
+      }
     },
     {
       "version": "v1.1.0-vi10",
