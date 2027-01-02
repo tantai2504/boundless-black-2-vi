@@ -1,10 +1,10 @@
 /* Cấu hình trang vá, do cap_nhat_ban_dich.py tạo. Sửa tay được; script đọc lại từ bản đã commit. */
 window.PATCHER_CONFIG = {
-  "gameVersion": "v1.1.0",
-  "patchVersion": "v1.1.0-vi10",
-  "updated": "30/12/2026",
-  "outputName": "Boundless Black 2 v1.1.0 -VH-COMPLETE.nds",
-  "targetCrc": "E3D58BC4",
+  "gameVersion": "v1.1.1",
+  "patchVersion": "v1.1.1-vi11",
+  "updated": "02/01/2027",
+  "outputName": "Boundless Black 2 v1.1.1 -VH-COMPLETE.nds",
+  "targetCrc": "7D129EDF",
   "oldVersions": [
     {
       "version": "v1.0.9-vi5",
@@ -100,15 +100,15 @@ window.PATCHER_CONFIG = {
   "romTable": [
     [
       "Boundless tiếng Anh",
-      "v1.1.0-vi10"
+      "v1.1.1-vi11"
     ],
     [
       "Boundless Việt hoá (vi1, vi6, vi7, vi8, vi9, vi10)",
-      "v1.1.0-vi10"
+      "v1.1.1-vi11"
     ],
     [
       "Black 2 gốc (USA, Europe)",
-      "v1.1.0-vi10"
+      "v1.1.1-vi11"
     ],
     [
       "Bản mod Overworld, DE",
@@ -118,110 +118,140 @@ window.PATCHER_CONFIG = {
   "patches": [
     {
       "shortName": "Boundless tiếng Anh",
-      "sourceName": "Boundless Black 2 v1.1.0 (tiếng Anh)",
-      "sourceCrc": "EDD59D15",
+      "sourceName": "Boundless Black 2 v1.1.1 (tiếng Anh)",
+      "sourceCrc": "EB08E554",
       "note": "Save cũ dùng tiếp được.",
-      "file": "patches/vi-from-en-1.1.0.xdelta",
+      "file": "patches/vi-from-en-1.1.1.xdelta",
       "sizeMB": "3,7"
     },
     {
-      "shortName": "Boundless Việt hoá (vi10 bản đầu)",
-      "sourceName": "Bản Việt hoá v1.1.0-vi10 bản đầu (sẽ lên bản vi10 mới nhất)",
-      "sourceCrc": "7C4B367E",
+      "shortName": "Boundless Việt hoá (vi10)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi10 (sẽ lên v1.1.1-vi11)",
+      "sourceCrc": "E3D58BC4",
       "note": "Save cũ dùng tiếp được.",
-      "file": "patches/vi10b-from-vi10.xdelta",
-      "sizeMB": "0,1"
+      "file": "patches/vi11-from-vi10.xdelta",
+      "sizeMB": "33"
     },
     {
       "shortName": "Boundless tiếng Anh",
-      "sourceName": "Boundless Black 2 v1.0.10 tiếng Anh (sẽ lên game v1.1.0)",
+      "sourceName": "Boundless Black 2 v1.1.0 tiếng Anh (sẽ lên game v1.1.1)",
+      "sourceCrc": "EDD59D15",
+      "note": "Save cũ dùng tiếp được.",
+      "file": "patches/vi-from-en-1.1.0.xdelta",
+      "sizeMB": "36"
+    },
+    {
+      "shortName": "Boundless Việt hoá (vi10 bản đầu)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi10 bản đầu (sẽ lên v1.1.1-vi11)",
+      "sourceCrc": "7C4B367E",
+      "note": "Save cũ dùng tiếp được.",
+      "file": "patches/vi10b-from-vi10.xdelta",
+      "sizeMB": "33",
+      "steps": [
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
+      ]
+    },
+    {
+      "shortName": "Boundless tiếng Anh",
+      "sourceName": "Boundless Black 2 v1.0.10 tiếng Anh (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "244B8704",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi-from-en-1.0.10.xdelta",
-      "sizeMB": "9,3"
+      "sizeMB": "42",
+      "steps": [
+        "patches/vi-from-en-1.0.10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
+      ]
     },
     {
       "shortName": "Boundless Việt hoá (vi9)",
-      "sourceName": "Bản Việt hoá v1.1.0-vi9 (sẽ lên v1.1.0-vi10)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi9 (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "BFFCECDA",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi10-from-vi9.xdelta",
-      "sizeMB": "0,7",
+      "sizeMB": "34",
       "steps": [
         "patches/vi10-from-vi9.xdelta",
-        "patches/vi10b-from-vi10.xdelta"
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
       ]
     },
     {
       "shortName": "Boundless Việt hoá (vi8)",
-      "sourceName": "Bản Việt hoá v1.1.0-vi8 (sẽ lên v1.1.0-vi10)",
+      "sourceName": "Bản Việt hoá v1.1.0-vi8 (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "8E57EB27",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi9-from-vi8.xdelta",
-      "sizeMB": "0,8",
+      "sizeMB": "34",
       "steps": [
         "patches/vi9-from-vi8.xdelta",
         "patches/vi10-from-vi9.xdelta",
-        "patches/vi10b-from-vi10.xdelta"
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
       ]
     },
     {
       "shortName": "Boundless Việt hoá (vi7)",
-      "sourceName": "Bản Việt hoá v1.0.10-vi7 (sẽ lên v1.1.0-vi10)",
+      "sourceName": "Bản Việt hoá v1.0.10-vi7 (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "7E39A489",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi8-from-vi7.xdelta",
-      "sizeMB": "6,6",
+      "sizeMB": "40",
       "steps": [
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
         "patches/vi10-from-vi9.xdelta",
-        "patches/vi10b-from-vi10.xdelta"
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
       ]
     },
     {
       "shortName": "Boundless Việt hoá (vi6)",
-      "sourceName": "Bản Việt hoá v1.0.9-vi6 (sẽ lên v1.1.0-vi10)",
+      "sourceName": "Bản Việt hoá v1.0.9-vi6 (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "AF481FED",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi7-from-vi6.xdelta",
-      "sizeMB": "8,5",
+      "sizeMB": "42",
       "steps": [
         "patches/vi7-from-vi6.xdelta",
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
         "patches/vi10-from-vi9.xdelta",
-        "patches/vi10b-from-vi10.xdelta"
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
       ]
     },
     {
       "shortName": "Boundless tiếng Anh",
-      "sourceName": "Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên v1.1.0-vi10)",
+      "sourceName": "Boundless Black 2 v1.0.9 tiếng Anh (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "362B6CC1",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi-from-en-1.0.9.xdelta",
-      "sizeMB": "12,1",
+      "sizeMB": "45",
       "steps": [
         "patches/vi-from-en-1.0.9.xdelta",
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
         "patches/vi10-from-vi9.xdelta",
-        "patches/vi10b-from-vi10.xdelta"
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
       ]
     },
     {
       "shortName": "Boundless Việt hoá (vi1)",
-      "sourceName": "Bản Việt hoá v1.0.9-vi1 (sẽ lên v1.1.0-vi10)",
+      "sourceName": "Bản Việt hoá v1.0.9-vi1 (sẽ lên v1.1.1-vi11)",
       "sourceCrc": "FA0A69E2",
       "note": "Save cũ dùng tiếp được.",
       "file": "patches/vi7-from-vi1.xdelta",
-      "sizeMB": "8,9",
+      "sizeMB": "42",
       "steps": [
         "patches/vi7-from-vi1.xdelta",
         "patches/vi8-from-vi7.xdelta",
         "patches/vi9-from-vi8.xdelta",
         "patches/vi10-from-vi9.xdelta",
-        "patches/vi10b-from-vi10.xdelta"
+        "patches/vi10b-from-vi10.xdelta",
+        "patches/vi11-from-vi10.xdelta"
       ]
     },
     {
@@ -229,17 +259,73 @@ window.PATCHER_CONFIG = {
       "sourceName": "Pokémon Black 2 (USA, Europe) gốc",
       "sourceCrc": "D4427FD1",
       "note": "Bản vá khá nặng, nên dùng Wi-Fi.",
-      "file": "patches/vi-from-clean-1.1.0.xdelta",
-      "sizeMB": "81"
+      "file": "patches/vi-from-clean-1.1.1.xdelta",
+      "sizeMB": "86"
     }
   ],
   "generics": [
+    {
+      "gameVersion": "v1.1.1",
+      "textVersion": "v1.1.1-vi11",
+      "file": "patches/vi-files-1.1.1.bin.gz",
+      "sizeMB": "7,3",
+      "probes": {
+        "11": "90A1E054",
+        "33": "6CD7522F",
+        "35": "93DE7D72",
+        "50": "80D5B6C4",
+        "55": "70994CE7",
+        "56": "6FA5601D",
+        "86": "7113B7B4",
+        "134": "AA23A20A"
+      },
+      "files": [
+        {
+          "name": "a/0/0/2",
+          "fid": 349,
+          "srcSize": 6143340,
+          "srcCrc": "EC2F5A22",
+          "count": 496,
+          "oldCrcs": [
+            "EE562AFE"
+          ],
+          "size": 6127324,
+          "crc": "5DB44436",
+          "off": 0
+        },
+        {
+          "name": "a/0/0/3",
+          "fid": 350,
+          "srcSize": 3087916,
+          "srcCrc": "EE7B91E7",
+          "count": 941,
+          "oldCrcs": [
+            "D0343BE4"
+          ],
+          "size": 3134324,
+          "crc": "E0BAB1F2",
+          "off": 6127324
+        },
+        {
+          "name": "a/0/2/3",
+          "fid": 370,
+          "srcSize": 650120,
+          "srcCrc": "C680FC91",
+          "count": 8,
+          "oldCrcs": [],
+          "size": 650120,
+          "crc": "2E49CFCD",
+          "off": 9261648
+        }
+      ]
+    },
     {
       "gameVersion": "v1.1.0",
       "textVersion": "v1.1.0-vi10",
       "file": "patches/vi-files-1.1.0.bin.gz",
       "sizeMB": "7,3",
       "probes": {
+        "11": "7315F469",
         "33": "EF2E0B35",
         "35": "35790A6A",
         "50": "74D0CC65",
@@ -304,6 +390,7 @@ window.PATCHER_CONFIG = {
       "file": "patches/vi-files-1.0.10.bin.gz",
       "sizeMB": "7,3",
       "probes": {
+        "11": "7315F469",
         "33": "C2B3B587",
         "35": "8B91A06B",
         "50": "13C5EEAC",
@@ -359,6 +446,7 @@ window.PATCHER_CONFIG = {
       "file": "patches/vi-files-1.0.9b.bin.gz",
       "sizeMB": "7,2",
       "probes": {
+        "11": "7315F469",
         "33": "E56A91FA",
         "35": "7AC3B680",
         "50": "13C5EEAC",
@@ -417,6 +505,18 @@ window.PATCHER_CONFIG = {
   ],
   "changelog": [
     {
+      "version": "v1.1.1-vi11",
+      "date": "02/01/2027",
+      "items": [
+        "Lên theo Boundless v1.1.1.",
+        "Dịch thêm 8 câu mới.",
+        "Đang chơi bản vi10: chọn luôn ROM đó để vá lên.",
+        "Tạm ẩn lựa chọn Pokémon đi trên map, sẽ mở lại sau.",
+        "Bản Việt hoá cũ và Boundless tiếng Anh cũ vẫn vá thẳng lên bản mới.",
+        "Bản DE: vá ở tab DE."
+      ]
+    },
+    {
       "version": "v1.1.0-vi10",
       "date": "30/12/2026",
       "items": [
@@ -424,7 +524,7 @@ window.PATCHER_CONFIG = {
         "Viết gọn các câu bị tràn khung, sửa chữ hỏng trong thoại.",
         "Đang chơi bản vi9: chọn luôn ROM đó, tải rất nhẹ.",
         "Bản Việt hoá cũ và Boundless tiếng Anh cũ vẫn vá thẳng lên bản mới.",
-        "Bản mod Overworld, DE vẫn ở v1.0.9."
+        "Bản DE: vá ở tab DE."
       ]
     },
     {
@@ -445,7 +545,7 @@ window.PATCHER_CONFIG = {
         "Đang chơi bản vi7: chọn luôn ROM đó, chỉ tải 5,8 MB.",
         "Tạm bỏ lựa chọn \"Pokémon đi trên map\", chờ chỉnh cho bản mới.",
         "Bản Việt hoá cũ và Boundless tiếng Anh cũ vẫn vá thẳng lên bản mới.",
-        "Bản mod Overworld, DE vẫn ở v1.0.9."
+        "Bản DE: vá ở tab DE."
       ],
       "author": {
         "title": "Boundless v1.1.0 có gì mới",
@@ -470,7 +570,7 @@ window.PATCHER_CONFIG = {
         "Lên theo Boundless v1.0.10.",
         "Đang chơi bản vi6: chọn luôn ROM đó, chỉ tải 1,9 MB.",
         "Thêm lựa chọn \"Pokémon đi trên map\" (thử nghiệm).",
-        "Bản mod Overworld, DE vẫn ở v1.0.9."
+        "Bản DE: vá ở tab DE."
       ],
       "author": {
         "title": "Boundless v1.0.10 có gì mới",

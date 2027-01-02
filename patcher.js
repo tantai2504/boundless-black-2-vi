@@ -169,7 +169,7 @@
     catch (e) { if (tk === TOKEN) status('rom-status', 'error', 'Không đọc được file này', 'Hãy chép ROM vào bộ nhớ máy (không mở trực tiếp từ Drive, Zalo hay file nén) rồi chọn lại.'); return; }
     if (tk !== TOKEN) return;
     var c = cfg(), h = hex8(CRC), hit = c.patches.filter(function (p) { return p.sourceCrc === h; })[0],
-      need = (c.needText || 'Hãy chọn ROM Boundless v1.0.10, ' + c.gameVersion + ' hoặc Black 2 gốc (USA, Europe).') + ' Mã ROM: ' + h + '.';
+      need = (c.needText || 'Hãy chọn ROM Boundless v1.1.0, ' + c.gameVersion + ' hoặc Black 2 gốc (USA, Europe).') + ' Mã ROM: ' + h + '.';
     /* ROM nhận ra được nhưng phải vá ở trang/tab khác (vd. bản DE). */
     var hint = (c.hints || []).filter(function (x) { return x.crc === h; })[0];
     if (!hit && hint) { status('rom-status', hint.kind || 'info', esc(hint.title), hint.body); return; }
